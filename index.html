@@ -1281,8 +1281,22 @@ body.railOff #rail{display:none}
 #stageWrap.theme3{background:
   radial-gradient(ellipse at 50% 38%,rgba(74,108,148,.42),rgba(24,38,56,.32) 55%,rgba(8,11,18,.94)),
   linear-gradient(180deg,#1a2638,#121b28 60%,#090c13)}
+#stageWrap.theme4{background:
+  radial-gradient(ellipse at 50% 38%,rgba(176,78,34,.42),rgba(58,24,14,.32) 55%,rgba(10,9,14,.94)),
+  linear-gradient(180deg,#301914,#1a1010 60%,#090a0f)}
+#stageWrap.theme5{background:
+  radial-gradient(ellipse at 50% 38%,rgba(78,118,88,.4),rgba(28,48,34,.3) 55%,rgba(9,13,12,.94)),
+  linear-gradient(180deg,#1c2d20,#121d16 60%,#090d0c)}
+#stageWrap.theme6{background:
+  radial-gradient(ellipse at 50% 38%,rgba(146,118,62,.42),rgba(52,38,18,.32) 55%,rgba(11,10,14,.94)),
+  linear-gradient(180deg,#2c2315,#191511 60%,#090a0f)}
 #objBar .chip.defendOk{border-color:#5ea878;color:#d8f7e0}
 #objBar .chip.defendWarn{border-color:#e0654a;background:rgba(110,24,14,.92);color:#ffd8cc;font-weight:900}
+#objBar .chip.captureChip{border-color:#56c2d6;color:#d4f7ff}
+#objBar .chip.escapeChip{border-color:#58d49a;color:#d6ffeb}
+#objBar .chip.rescueChip{border-color:#f0b84d;color:#fff0cc}
+#objBar .chip.controlChip{border-color:#d9a94e;color:#ffefc2}
+#objBar .chip.limitWarn{border-color:#e86a42;background:rgba(118,32,14,.92);color:#ffe0cc;font-weight:900}
 #camera{width:min(100cqw,133.333cqh);margin:0 auto;aspect-ratio:4/3;
  transform-origin:50% 50%}
 #objBar,#turnChip,#terrainChip,#camBtns,#tutorialCard,#drawer,#dlg,#banner,
@@ -1350,15 +1364,31 @@ body.railOff #rail{display:none}
 #verBadge{display:inline-block;margin-left:10px;padding:3px 12px;border:1px solid var(--bronze);
  color:var(--gold2);background:rgba(13,20,36,.9);font-size:14px;font-weight:900;
  letter-spacing:.18em;border-radius:2px;vertical-align:middle}
-#campaignMap{display:flex;align-items:stretch;justify-content:center;gap:0;
- margin:16px auto 2px;max-width:960px}
-#campaignMap .node{flex:1;background:rgba(13,20,36,.92);border:1px solid #4a648f;
- border-radius:3px;padding:9px 8px;color:var(--cream);font-size:14px;line-height:1.5}
-#campaignMap .node b{display:block;color:var(--gold2);font-size:15px}
-#campaignMap .node small{color:var(--mut)}
-#campaignMap .node.cleared{border-color:var(--bronze2)}
-#campaignMap .link{flex:0 0 34px;align-self:center;color:var(--bronze2);
- font-size:18px;font-weight:900}
+#campaignMap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;
+ margin:14px auto 8px;max-width:1040px}
+#campaignMap .node{background:rgba(13,20,36,.92);border:1px solid #4a648f;
+ border-radius:3px;padding:7px 8px;color:var(--cream);font-size:13px;line-height:1.4;
+ cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+#campaignMap .node:hover{border-color:var(--gold2);background:rgba(24,38,68,.96)}
+#campaignMap .node b{display:block;color:var(--gold2);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#campaignMap .node small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#campaignMap .node.cleared{border-color:var(--bronze2);background:rgba(36,30,14,.92)}
+#campaignMap .link{display:none}
+#actTabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px auto 4px;max-width:1040px}
+#actTabs button{background:rgba(13,20,36,.9);border:1px solid #4a648f;color:var(--cream);
+ padding:6px 13px;border-radius:3px;font-size:14px;cursor:pointer;font-family:"Noto Serif TC",serif}
+#actTabs button.on{border-color:var(--gold2);background:rgba(52,38,16,.95);color:var(--gold2);font-weight:900}
+.stagePick{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;
+ max-width:1040px;margin:10px auto 6px}
+.stagePick button{min-width:0;max-width:none;width:100%;padding:11px 14px}
+.stagePick .mTag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:2px;
+ font-size:11px;font-weight:700;vertical-align:middle;border:1px solid #5d78a6;color:#d6e4ff;background:rgba(20,34,62,.85)}
+.stagePick .mTag.defend{border-color:#5ea878;color:#c9f5d5}
+.stagePick .mTag.capture{border-color:#56c2d6;color:#ccf6ff}
+.stagePick .mTag.escape{border-color:#58d49a;color:#cfffe8}
+.stagePick .mTag.rescue{border-color:#f0b84d;color:#ffefc4}
+.stagePick .mTag.control{border-color:#d9a94e;color:#ffebb8}
+.stagePick .mTag.limit{border-color:#e0654a;color:#ffd4c7}
 /* 戰報：總結置頂、明細收合、可點定位 */
 .reportTop{border:1px solid #4a648f;border-radius:3px;padding:10px 12px;
  background:rgba(8,13,24,.7)}
@@ -1434,8 +1464,7 @@ button.reportLine:hover{background:rgba(38,66,150,.35)}
   bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  .abtn{min-height:46px}
  #tutorialCard{top:64px;max-width:78%}
- #campaignMap{flex-direction:column;gap:6px}
- #campaignMap .link{transform:rotate(90deg);flex-basis:20px}
+ #campaignMap{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  #objBar{max-width:62%}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1561,7 +1590,7 @@ button.reportLine:hover{background:rgba(38,66,150,.35)}
   <div class="inner">
    <div class="kicker">2D HD PIXEL · 回 合 制 戰 棋</div>
    <h1>三國志英傑傳</h1>
-   <div class="sub">桃園結義 · 虎牢關 · 博望坡 · 長坂坡</div>
+   <div class="sub">二十章全戰役 · 桃園結義 · 赤壁 · 五丈原 · 天下歸一</div>
    <div id="titleSprites" aria-hidden="true"></div>
    <button class="btn" id="startBtn">開始戰役</button>
    <button class="btn ghost" id="loadBtn" style="margin-left:8px">讀取存檔碼</button>
@@ -1788,7 +1817,30 @@ var PASSIVES={
  lvbu:{name:"鬼神無雙",desc:"普通攻擊波及目標周圍敵軍"},
  xiahoudun:{name:"剛烈",desc:"兵力低於一半時統率+12"},
  zhanghe:{name:"巧變",desc:"機動靈活，迴避+10"},
- xuchu:{name:"裸衣",desc:"兵力低於一半時武力+14"}
+ xuchu:{name:"裸衣",desc:"兵力低於一半時武力+14"},
+ zhouyu:{name:"英姿火神",desc:"火計傷害+15%"},
+ huanggai:{name:"苦肉先鋒",desc:"善於火攻與前線破陣"},
+ weiyan:{name:"狂骨",desc:"兵力低於一半時武力+14"},
+ huangzhong:{name:"老當益壯",desc:"會心率+15%"},
+ pangtong:{name:"鳳雛連環",desc:"火計傷害+15%，善破伏兵"},
+ fazheng:{name:"奇謀",desc:"善於激勵軍心與戰場籌畫"},
+ machao:{name:"西涼鐵騎",desc:"於道路上武力+8"},
+ wangping:{name:"沉穩固守",desc:"於城池／營寨／城門統率+10"},
+ jiangwei:{name:"幼麟奇變",desc:"迴避+10，善於多變戰術"},
+ xiahoba:{name:"鐵騎突貫",desc:"於道路上武力+8"},
+ zhugezhan:{name:"忠貞護都",desc:"於城池／營寨／城門統率+10"},
+ caocao:{name:"魏武雄才",desc:"統御全軍，攻守兼備"},
+ zhangliao:{name:"突襲止啼",desc:"於道路上武力+8"},
+ caoren:{name:"據守",desc:"於城池／營寨／城門統率+10"},
+ xiahouyuan:{name:"神速奔襲",desc:"會心率+15%"},
+ simayi:{name:"深算",desc:"落石傷害+15%"},
+ luxun:{name:"連營火計",desc:"火計傷害+15%"},
+ menghuo:{name:"蠻王不屈",desc:"兵力低於一半時武力+14"},
+ zhurong:{name:"火神飛刀",desc:"會心率+15%"},
+ wutugu:{name:"烏戈藤甲",desc:"統率極高，但懼怕火計（受火傷+45%）"},
+ haozhao:{name:"陳倉鐵壁",desc:"於城池／營寨／城門統率+10"},
+ dengai:{name:"陰平奇行",desc:"迴避+10，善於山地突襲"},
+ zhonghui:{name:"精練奇謀",desc:"落石傷害+15%"}
 };
 /* 轉職：Lv15 二階分支、Lv30 三階終極，需轉職令 */
 var PROMO_LV=15;
@@ -1824,7 +1876,11 @@ var PROMO={
  transport:[{id:"zizhong",name:"輜重營",desc:"統率+8、兵力+35",def:8,hp:35},
         {id:"liangdao",name:"糧道隊",desc:"移動+1、統率+5，習得治療",mv:1,def:5,skill:"zhiliao"}]
 };
-var ELITE={lvbu:"鬼神",xiahoudun:"剛烈將軍",cheng:"黃巾渠帥",zhanghe:"征西先鋒",xuchu:"虎癡"};
+var ELITE={lvbu:"鬼神",xiahoudun:"剛烈將軍",cheng:"黃巾渠帥",zhanghe:"征西先鋒",xuchu:"虎癡",
+ caocao:"魏王",zhangliao:"威震逍遙津",caoren:"大司馬",zhangren:"西川名將",xiahouyuan:"虎步關右",
+ caozhang:"黃鬚兒",simayi:"冢虎",lvmeng:"白衣都督",luxun:"火燒連營",menghuo:"南蠻王",
+ zhurong:"火神後裔",wutugu:"烏戈藤甲",haozhao:"陳倉鐵壁",wangshuang:"萬夫莫敵",
+ wangjing:"雍州刺史",zhonghui:"司徒征西",dengai:"陰平奇將",simazhao:"晉王",simashi:"大將軍"};
 /* 三階轉職：Lv15 二階分支 → Lv30 三階終極兵種，需轉職令 */
 var PROMO_LV2=30;
 var PROMO2={
@@ -1893,7 +1949,13 @@ var SHOP_ITEMS=[
  {id:"mp",name:"策略丹",price:80,desc:"戰鬥中回復策略值16（不耗行動）"},
  {id:"token",name:"轉職令",price:250,desc:"武將轉職必需品（Lv15 二階、Lv30 三階各消耗1枚）"}
 ];
-var DEPLOY_ZONE=[{x0:0,x1:5,y0:3,y1:9},{x0:0,x1:5,y0:3,y1:9},{x0:0,x1:7,y0:7,y1:11},{x0:1,x1:6,y0:4,y1:10}];
+var DEPLOY_ZONE=[
+ {x0:0,x1:5,y0:3,y1:9},{x0:0,x1:5,y0:3,y1:9},{x0:0,x1:7,y0:7,y1:11},{x0:1,x1:6,y0:4,y1:10},
+ {x0:0,x1:5,y0:3,y1:9},{x0:0,x1:5,y0:3,y1:9},{x0:0,x1:5,y0:3,y1:9},{x0:0,x1:5,y0:3,y1:9},
+ {x0:0,x1:6,y0:3,y1:9},{x0:0,x1:4,y0:3,y1:9},{x0:10,x1:15,y0:3,y1:9},{x0:0,x1:5,y0:3,y1:9},
+ {x0:0,x1:6,y0:3,y1:9},{x0:0,x1:5,y0:3,y1:9},{x0:0,x1:6,y0:3,y1:9},{x0:0,x1:5,y0:3,y1:9},
+ {x0:0,x1:6,y0:3,y1:9},{x0:0,x1:6,y0:3,y1:9},{x0:0,x1:5,y0:3,y1:9},{x0:0,x1:5,y0:2,y1:9}
+];
 var STAGES=[
 { name:"第一章 · 涿郡討黃巾", no:"第一章", title:"涿郡討黃巾", loc:"涿郡", battle:"涿郡之戰", short:"涿郡討黃巾", obj:"擊敗程遠志",
   map:["FFF...MH..~F.WCC","FF....H...~.WCC.","F..F.....~F.WCCW","..F..====B==TCCC",
@@ -1997,7 +2059,494 @@ var STAGES=[
        ["趙","趙雲","北溪橋恐有虎豹騎偷襲，雲願居中策應，護住百姓與主公！"],
        ["張","張郃","劉備已成甕中之鱉！傳令虎豹騎奪下當陽橋，許褚將軍隨我踏平渡口營寨！"],
        ["許","許褚","張飛匹夫，聽聞你嗓門甚大，今日便來會會你！"]],
-  win:["劉","劉備","百姓全數渡江，曹軍亦被阻於當陽橋外。翼德斷橋之威、子龍護民之義，備沒齒難忘！"]}
+  win:["劉","劉備","百姓全數渡江，曹軍亦被阻於當陽橋外。翼德斷橋之威、子龍護民之義，備沒齒難忘！"]},
+{
+ name:"第五章 · 赤壁之戰", no:"第五章", title:"赤壁之戰", loc:"赤壁", battle:"赤壁之戰", short:"火燒赤壁", obj:"擊敗曹操（善用黃蓋火攻破連船）",
+ objType:"boss", leaderId:"liubei", foeTint:"-blue", sortieTurn:3,
+ map:["FF..~~..FF..G.FF","F..~~~..F..==..F","..===B======F..G",".V.=.~..F..=..F.",
+      ".G.=.~.FF..=.FF.","...=.~~..F.=..G.","..===B======B==.","...=.~~..F.=..C.",
+      ".V.=.~.FF..=.FF.","..===B======..F.","F..~~~..F..==..G","FF..~~..FF....FF"],
+ player:[U("liubei","劉備","lord",2,6,150,72,68,78,62,13,["shuangjian", "zhiliao", "guwu", "jili"]),
+         U("zhugeliang","諸葛亮","str",3,5,115,42,58,99,66,13,["huoji", "luoshi", "zhiliao", "guwu", "hunluan"]),
+         U("zhouyu","周瑜","str",3,7,125,62,64,98,74,13,["huoji", "luoshi", "guwu", "hunluan"]),
+         U("huanggai","黃蓋","inf",5,6,175,90,80,62,66,13,["paoxiao", "xuanfeng", "huoji"],0,5),
+         U("guanyu","關羽","cav",4,4,165,92,78,62,70,13,["qinglong", "xuanfeng"]),
+         U("zhangfei","張飛","inf",4,8,175,94,72,38,58,13,["paoxiao", "xuanfeng"],0,5),
+         U("zhaoyun","趙雲","cav",4,6,160,90,80,68,92,13,["longdan", "tuji"])],
+ enemy:[U("caocao","曹操","lord",14,7,360,96,88,94,74,15,["shuangjian", "guwu", "tieshi", "huoji"],1),
+        U("zhangliao","張遼","heavycav",12,5,270,98,86,76,80,14,["feiqi", "xuanfeng"]),
+        U("xuhuang","徐晃","inf",12,8,255,94,84,64,66,14,["qinglong", "tieshi"]),
+        U("yuejin","樂進","spear",10,4,230,88,80,58,72,13,["tuji"]),
+        U("caimao","蔡瑁","crossbow",11,6,210,84,74,68,64,13,["qishi", "lianNu"]),
+        U("cbw1","曹軍水師步兵","inf",9,2,195,82,72,38,56,13,["xuanfeng"]),
+        U("cbw2","曹軍連船盾衛","shield",9,6,205,78,78,36,52,13,["tieshi"]),
+        U("cbw3","曹軍長槍兵","spear",9,9,195,84,74,36,56,13,["tuji"]),
+        U("cbw4","曹軍弓箭手","arc",11,2,165,84,62,40,64,13,["qishi"]),
+        U("cbw5","曹軍謀士","str",13,6,155,48,60,94,60,13,["huoji", "duji", "zhiliao"]),
+        U("cbw6","曹軍樓船砲車","siege",13,9,160,90,60,40,46,13,[])],
+ dlg:[["周", "周瑜", "曹賊八十萬水師鐵索連舟，卻不知東南風將至！黃老將軍，苦肉詐降之計就拜託你了。"],
+      ["黃", "黃蓋", "哈哈哈！為破曹賊，老夫這把老骨頭算什麼！待第 2 回合火船一撞，便教曹營化作火海！"],
+      ["諸", "諸葛亮", "東風已借，赤壁林寨與連船遇火必燃。我軍待火起後順勢渡橋總攻，直取曹操！"],
+      ["劉", "劉備", "孫劉同心，共抗強曹。諸位將軍，今日便是三分天下的轉捩點！"],
+      ["曹", "曹操", "哼，江東鼠輩也敢犯我大軍？張遼、徐晃守住浮橋，把劉備與周瑜一併拿下！"],
+      ["張", "張遼", "遵命！曹軍精銳聽令，列陣迎敵！"]],
+ win:["諸", "諸葛亮", "烈火焚盡曹軍連船，曹操狼狽北逃！孫劉聯軍大獲全勝！"]},
+{
+ name:"第六章 · 南郡爭奪戰", no:"第六章", title:"南郡爭奪戰", loc:"南郡", battle:"南郡之戰", short:"攻克南郡城", obj:"占領南郡城門（或擊敗曹仁）",
+ objType:"capture", leaderId:"liubei", foeTint:"-blue", sortieTurn:4, captureTile:{"x": 12, "y": 6, "name": "南郡城門"},
+ map:["FF..F...~..WWCCC","F.......~..WCCCC","..H.====B==WCCGC","...F=...~..WCCCC",
+      ".V..=...~..WWCCC",".G..=...~..W....","...=====B===TCCC",".V..=...~..W....",
+      "....=...~..WWCCC","..H.====B==WCCCC","F.......~..WCCGC","FF..FF..~..WWCCC"],
+ player:[U("liubei","劉備","lord",2,6,150,72,68,78,62,15,["shuangjian", "zhiliao", "guwu", "jili"]),
+         U("zhugeliang","諸葛亮","str",3,5,115,42,58,99,66,15,["huoji", "luoshi", "zhiliao", "guwu", "hunluan"]),
+         U("guanyu","關羽","cav",5,6,165,92,78,62,70,15,["qinglong", "xuanfeng"]),
+         U("zhangfei","張飛","inf",4,5,175,94,72,38,58,15,["paoxiao", "xuanfeng"],0,5),
+         U("zhaoyun","趙雲","cav",4,7,160,90,80,68,92,15,["longdan", "tuji"]),
+         U("weiyan","魏延","inf",5,4,172,92,76,56,72,15,["qinglong", "xuanfeng"],0,5),
+         U("huangzhong","黃忠","arc",3,7,155,94,74,58,74,15,["baibu", "qishi"])],
+ enemy:[U("caoren","曹仁","shield",14,6,380,92,100,72,60,17,["tieshi", "paoxiao"],1),
+        U("niujin","牛金","heavycav",9,6,265,94,82,44,66,16,["feiqi", "tuji"]),
+        U("manchong","滿寵","str",14,5,185,54,72,94,62,16,["zhiliao", "tieshi", "huoji", "hunluan"]),
+        U("chenjiao","陳矯","crossbow",12,5,210,86,72,74,66,15,["qishi", "lianNu"]),
+        U("nj1","南郡城防盾衛","shield",11,6,225,82,86,36,52,15,["tieshi"]),
+        U("nj2","曹軍長槍衛","spear",10,2,210,86,78,36,58,15,["tuji"]),
+        U("nj3","曹軍長槍衛","spear",10,9,210,86,78,36,58,15,["tuji"]),
+        U("nj4","曹軍強弩營","crossbow",12,7,185,88,66,40,64,15,["lianNu"]),
+        U("nj5","曹軍步兵","inf",10,4,205,86,76,36,58,15,["xuanfeng"]),
+        U("nj6","曹軍輕騎","cav",10,8,200,88,72,36,70,15,["tuji"]),
+        U("nj7","曹軍守城投石","siege",14,7,175,94,64,42,46,15,[])],
+ dlg:[["諸", "諸葛亮", "赤壁大勝，曹仁退守南郡。南郡乃荊州咽喉，我軍須搶先一步奪下城門！"],
+      ["劉", "劉備", "城外護城河有三道橋樑，中路直抵南郡城門。只要我軍任一將士占領城門，南郡便唾手可得！"],
+      ["黃", "黃忠", "老夫願以穿楊之箭壓制城頭弩手，掩護諸將破門！"],
+      ["魏", "魏延", "攻城奪門，豈能少了魏延！看我率先斬開防線！"],
+      ["曹", "曹仁", "劉備休想趁火打劫！牛金率鐵騎出城拒敵，其餘眾將死守城門，絕不可讓敵軍踏入一步！"],
+      ["牛", "牛金", "末將領命！鐵騎隨我衝散敵軍先鋒！"]],
+ win:["劉", "劉備", "南郡城門已破，曹仁棄城北走！荊州基業，從此穩固！"]},
+{
+ name:"第七章 · 入蜀之戰", no:"第七章", title:"入蜀之戰", loc:"雒城・落鳳坡", battle:"入蜀之戰", short:"破伏兵入西川", obj:"擊敗張任（慎防山地伏兵）",
+ objType:"boss", leaderId:"liubei", foeTint:"-red", sortieTurn:3,
+ map:["MMM.F.MMM.H.MMMC","MM..=..MM...M.GC","M.H.=.F.M.F.=.CC","..===...===.=..M",
+      ".G=.M.H.=M=.=..M","..=.F...=.F.==..","..======B====T..",".V=.F..~..M..=..",
+      "..=.MM.~..H..=..","M.==..F~..F.==.M","MM..FF.~.MM..G.M","MMM....~..MMMMMM"],
+ player:[U("liubei","劉備","lord",2,6,150,72,68,78,62,17,["shuangjian", "zhiliao", "guwu", "jili"]),
+         U("pangtong","龐統","str",3,5,120,48,60,98,70,17,["huoji", "luoshi", "hunluan", "zhiliao"]),
+         U("fazheng","法正","str",2,7,118,52,58,95,68,17,["huoji", "duji", "guwu", "tieshi"]),
+         U("huangzhong","黃忠","arc",4,6,155,94,74,58,74,17,["baibu", "qishi"]),
+         U("weiyan","魏延","inf",5,6,172,92,76,56,72,17,["qinglong", "xuanfeng"],0,5),
+         U("zhaoyun","趙雲","cav",4,5,160,90,80,68,92,17,["longdan", "tuji"]),
+         U("maliang","馬良","medic",1,6,120,44,56,90,62,16,["zhiliao", "tieshi", "jili"])],
+ enemy:[U("zhangren","張任","mount",13,6,360,96,88,78,82,19,["longdan", "tuji", "qishi"],1),
+        U("yanyan_f","嚴顏","inf",12,3,270,90,86,68,66,18,["paoxiao", "tieshi"]),
+        U("liugui","劉璝","spear",10,6,235,86,80,56,64,17,["tuji"]),
+        U("lengbao","冷苞","mount",11,8,240,88,78,54,72,17,["xuanfeng"]),
+        U("yz1","益州山地兵","mount",8,3,215,86,74,42,70,17,["tuji"]),
+        U("yz2","益州山地兵","mount",9,8,215,86,74,42,70,17,[]),
+        U("yz3","益州伏擊弓手","arc",10,4,190,90,64,44,68,17,["qishi"]),
+        U("yz4","益州強弩手","crossbow",11,5,190,90,66,44,66,17,["lianNu"]),
+        U("yz5","益州盾衛","shield",11,6,230,82,84,38,54,17,["tieshi"]),
+        U("yz6","益州槍兵","spear",10,7,215,86,78,38,60,17,["tuji"]),
+        U("yz7","益州謀士","str",13,5,165,50,64,92,62,17,["luoshi", "hunluan", "zhiliao"])],
+ dlg:[["龐", "龐統", "主公，前方山谷名為「落鳳坡」，兩側高地林木陰森，張任必在山間設伏！"],
+      ["劉", "劉備", "士元既已察覺異狀，切莫獨自冒進。我軍步步為營，先清山道伏兵！"],
+      ["法", "法正", "蜀道崎嶇，騎兵難入山地，正宜由魏延、黃忠與山地隊形開路，我與士元居中策應。"],
+      ["張", "張任", "劉備背信攻川，今日便教爾等葬身落鳳坡！兩翼伏兵聽令，亂箭齊發！"],
+      ["龐", "龐統", "哼，區區山谷埋伏也想困住鳳雛？待我窺破其陣，反將張任一軍！"]],
+ win:["龐", "龐統", "落鳳坡伏兵盡破，張任敗走雒城！西川門戶已開，益州指日可下！"]},
+{
+ name:"第八章 · 定軍山之戰", no:"第八章", title:"定軍山之戰", loc:"定軍山", battle:"定軍山之戰", short:"黃忠斬夏侯淵", obj:"10 回合內斬殺夏侯淵",
+ objType:"boss", leaderId:"liubei", foeTint:"-blue", turnLimit:10, sortieTurn:2,
+ map:["MMM.H..FF..MM..M","MM..H..F...M..G.","M.H.===..F..===.","..H..=.H.F..=..G",
+      ".G===.===...=...","...=..F.=..===..","..====..====..G.","...=..H.=..===..",
+      ".V.=..F.===.=...","M.H===...F..=..G","MM..F..M...===..","MMM...MMM...FF.."],
+ player:[U("liubei","劉備","lord",2,6,150,72,68,78,62,19,["shuangjian", "zhiliao", "guwu", "jili"]),
+         U("huangzhong","黃忠","arc",5,6,165,98,78,60,78,19,["baibu", "qishi", "lianNu"]),
+         U("fazheng","法正","str",4,5,122,54,62,98,72,19,["huoji", "luoshi", "guwu", "hunluan"]),
+         U("zhaoyun","趙雲","cav",5,4,160,90,80,68,92,19,["longdan", "tuji"]),
+         U("weiyan","魏延","inf",5,7,172,92,76,56,72,19,["qinglong", "xuanfeng"],0,5),
+         U("machao","馬超","heavycav",4,7,175,98,82,52,86,19,["feiqi", "longdan"]),
+         U("yanyan","嚴顏","mount",3,4,168,88,84,66,68,18,["paoxiao", "tieshi"])],
+ enemy:[U("xiahouyuan","夏侯淵","cav",13,6,385,100,86,64,88,21,["feiqi", "baibu", "xuanfeng"],1),
+        U("zhanghe","張郃","heavycav",12,3,290,96,86,70,78,20,["feiqi", "xuanfeng"]),
+        U("guohuai","郭淮","crossbow",12,8,235,90,78,76,70,19,["qishi", "lianNu"]),
+        U("duxi","杜襲","str",14,6,180,52,68,94,66,19,["zhiliao", "tieshi", "huoji"]),
+        U("dj1","魏軍虎豹騎","heavycav",10,6,235,92,78,38,68,19,["feiqi"]),
+        U("dj2","魏軍輕騎","cav",10,4,225,90,74,38,74,19,["tuji"]),
+        U("dj3","魏軍長槍兵","spear",11,5,225,90,80,38,62,19,["tuji"]),
+        U("dj4","魏軍盾衛","shield",11,7,235,84,86,38,56,19,["tieshi"]),
+        U("dj5","魏軍強弩營","crossbow",11,2,195,92,68,42,66,19,["qishi"]),
+        U("dj6","魏軍山地兵","mount",9,8,220,88,76,40,70,19,[]),
+        U("dj7","魏軍投石車","siege",13,8,185,96,66,42,48,19,[])],
+ dlg:[["法", "法正", "主公，我軍已搶占定軍山高地，居高臨下俯瞰夏侯淵大營！曹軍援軍十回合內將至，務必速行斬首！"],
+      ["黃", "黃忠", "老夫雖逾花甲，寶刀未老！待法軍師紅旗一舉，必取夏侯淵首級！"],
+      ["馬", "馬超", "西涼錦馬超願為側翼，截斷張郃援軍！"],
+      ["夏", "夏侯淵", "老匹夫黃忠也敢居高叫陣？傳令修補鹿角、整軍迎戰，誰能阻我妙才！"],
+      ["張", "張郃", "將軍切莫輕敵！敵軍已奪高地，須防其居高突擊！"]],
+ win:["黃", "黃忠", "哈哈哈！夏侯淵已授首，定軍山大捷！漢中門戶盡在我手！"]},
+{
+ name:"第九章 · 漢中之戰", no:"第九章", title:"漢中之戰", loc:"漢水大營", battle:"漢中之戰", short:"漢水防守反擊", obj:"堅守漢水大營 7 回合（或擊敗曹操）",
+ objType:"defend", leaderId:"liubei", foeTint:"-blue", defendTurns:7, sortieTurn:3, defendTile:{"x": 2, "y": 6, "name": "漢水大營"},
+ map:["MM..FF..~..F.H.M","M...F...~..=.G..","..H.====B====...","....=...~..=.F..",
+      ".PP.=...~..=..H.",".P..=..F~..==...",".PG=====B======.",".P..=..F~..==...",
+      ".PP.=...~..=..F.",".V..====B====...","F...S...~..=.G..","FF..SS..~..FF..."],
+ player:[U("liubei","劉備","lord",3,6,150,72,68,78,62,21,["shuangjian", "zhiliao", "guwu", "jili"]),
+         U("zhaoyun","趙雲","cav",6,6,160,90,80,68,92,21,["longdan", "tuji", "xuanfeng"]),
+         U("huangzhong","黃忠","arc",5,5,165,98,78,60,78,21,["baibu", "qishi"]),
+         U("machao","馬超","heavycav",5,7,175,98,82,52,86,21,["feiqi", "longdan"]),
+         U("zhangfei","張飛","inf",6,4,175,94,72,38,58,21,["paoxiao", "xuanfeng"],0,5),
+         U("zhugeliang","諸葛亮","str",3,5,115,42,58,99,66,21,["huoji", "luoshi", "zhiliao", "guwu", "hunluan"]),
+         U("fazheng","法正","str",3,7,122,54,62,98,72,21,["huoji", "luoshi", "tieshi", "duji"])],
+ enemy:[U("caocao","曹操","lord",14,6,420,98,92,96,76,23,["shuangjian", "guwu", "tieshi", "huoji"],1),
+        U("caozhang","曹彰","heavycav",11,6,305,100,86,54,80,22,["feiqi", "paoxiao"]),
+        U("xuhuang","徐晃","inf",11,2,285,96,88,66,68,22,["qinglong", "tieshi"]),
+        U("simayi","司馬懿","str",13,5,215,60,76,100,72,22,["huoji", "luoshi", "hunluan", "zhiliao"]),
+        U("hz1","魏軍虎豹重騎","heavycav",10,6,250,94,82,40,70,21,["feiqi"]),
+        U("hz2","魏軍鐵騎","cav",10,9,240,92,78,40,74,21,["tuji"]),
+        U("hz3","魏軍長槍衛","spear",11,7,240,92,82,40,64,21,["tuji"]),
+        U("hz4","魏軍盾衛","shield",11,5,250,86,88,40,58,21,["tieshi"]),
+        U("hz5","魏軍強弩營","crossbow",12,4,210,94,70,44,68,21,["lianNu"]),
+        U("hz6","魏軍弓箭手","arc",12,8,205,92,68,44,68,21,["qishi"]),
+        U("hz7","魏軍霹靂車","siege",13,7,195,98,68,44,50,21,[])],
+ dlg:[["曹", "曹操", "夏侯淵竟折於漢中！孤親率大軍南下，曹彰、徐晃分兵三橋，踏平漢水大營！"],
+      ["曹", "曹彰", "黃鬚兒在此！兒郎們，隨我斬破蜀營！"],
+      ["劉", "劉備", "曹操親征勢大，切不可與其硬拚。先據漢水防線堅守七回合，再伺機反擊！"],
+      ["趙", "趙雲", "雲願於營前設「空營計」！待曹軍攻勢受挫，我軍便可趁隙反殺曹彰！"],
+      ["諸", "諸葛亮", "子龍膽識過人。諸將守住漢水大營與三座橋口，絕不可令敵軍踏入大營！"]],
+ win:["劉", "劉備", "子龍一身是膽！曹操進退維谷、嘆作雞肋而退，漢中從此盡歸漢室！"]},
+{
+ name:"第十章 · 荊州之戰", no:"第十章", title:"荊州之戰", loc:"麥城・荊州", battle:"荊州救援戰", short:"救援麥城關羽", obj:"擊敗呂蒙並確保關羽存活",
+ objType:"rescue", leaderId:"liubei", foeTint:"-red", vipId:"guanyu", sortieTurn:3,
+ map:["FF..F...~..FF..M","F.......~...F...","..===B======...F",".G=..~..F..=WWTW",
+      "..=..~.....=WCCW","..=..~..F..=WCCW",".====B======TCCC","..=..~..F..=WCCW",
+      ".V=..~.....=WWCW","..===B======...F","F..S.~..F...G...","FF.SS~..FF....FF"],
+ player:[U("liubei","劉備","lord",2,6,150,72,68,78,62,23,["shuangjian", "zhiliao", "guwu", "jili"]),
+         U("guanyu","關羽","cav",13,6,220,96,86,66,74,24,["qinglong", "xuanfeng", "tieshi"]),
+         U("zhangfei","張飛","inf",4,6,175,94,72,38,58,23,["paoxiao", "xuanfeng"],0,5),
+         U("zhaoyun","趙雲","cav",4,4,160,90,80,68,92,23,["longdan", "tuji"]),
+         U("zhugeliang","諸葛亮","str",2,5,115,42,58,99,66,23,["huoji", "luoshi", "zhiliao", "guwu", "hunluan"]),
+         U("guanping","關平","spear",4,8,168,88,82,64,74,23,["longdan", "tuji", "tieshi"]),
+         U("zhoucang","周倉","inf",3,7,178,90,78,44,68,23,["paoxiao", "xuanfeng"],0,5)],
+ enemy:[U("lvmeng","呂蒙","lord",9,6,405,94,90,94,78,25,["shuangjian", "huoji", "tieshi", "guwu"],1),
+        U("luxun","陸遜","str",10,4,220,62,74,100,78,24,["huoji", "luoshi", "hunluan", "zhiliao"]),
+        U("panzhang","潘璋","spear",9,8,275,92,84,58,70,24,["tuji", "xuanfeng"]),
+        U("zhuran","朱然","arc",10,8,240,92,76,70,74,23,["baibu", "qishi"]),
+        U("wu1","吳軍白衣先鋒","inf",7,6,245,90,80,44,68,23,["xuanfeng"]),
+        U("wu2","吳軍長槍衛","spear",7,2,245,90,82,42,64,23,["tuji"]),
+        U("wu3","吳軍盾衛","shield",8,5,255,86,88,42,60,23,["tieshi"]),
+        U("wu4","吳軍強弩營","crossbow",8,7,215,94,70,46,68,23,["lianNu"]),
+        U("wu5","吳軍輕騎","cav",7,9,240,92,76,42,74,23,["tuji"]),
+        U("wu6","吳軍弓手","arc",11,2,210,92,68,44,68,23,["qishi"]),
+        U("wu7","吳軍火攻策士","str",11,9,185,52,66,94,66,23,["huoji", "duji"])],
+ dlg:[["關", "關羽", "呂蒙白衣渡江偷襲江陵！關某退守麥城，身陷重圍，但青龍刀在手，豈肯屈膝於江東鼠輩！"],
+      ["劉", "劉備", "二弟堅持住！大哥已率援軍星夜趕至，今日誓破吳軍封鎖，救你脫困！"],
+      ["張", "張飛", "呂蒙匹夫敢動我二哥？俺老張這就殺穿中橋，撕了你的包圍網！"],
+      ["關", "關平", "父親切莫出城硬拚，先藉麥城防禦固守，孩兒隨叔父們殺進去接應！"],
+      ["呂", "呂蒙", "劉備援軍竟然趕到了？陸遜助我截斷三橋，務必在援軍合流前拿下麥城關羽！"],
+      ["陸", "陸遜", "大都督放心，麥城孤懸於東，且看我軍前後夾擊。"]],
+ win:["關", "關羽", "多謝大哥與諸位趕來相救！呂蒙敗退，荊州危機暫解，關某必銘記今日之訓！"]},
+{
+ name:"第十一章 · 夷陵之戰", no:"第十一章", title:"夷陵之戰", loc:"夷陵・白帝城", battle:"夷陵突圍戰", short:"火燒連營突圍", obj:"10 回合內護送劉備抵達白帝城隘口（或擊敗陸遜）",
+ objType:"escape", leaderId:"liubei", foeTint:"-red", turnLimit:10, sortieTurn:2, escapeTile:{"x": 1, "y": 6, "name": "白帝城隘口"},
+ map:["MM..FF.~.FFF..FF","M...F..~..F..G.F","..=====B=====F..",".W..F..~..FF=...",
+      ".W.H...~...F=G..",".W.....~..FF=...",".T=====B=======.",".W.....~..FF=...",
+      ".W.H...~...F=G..","..=====B=====...","M...F..~..F..FF.","MM..FF.~.FFF..FF"],
+ player:[U("liubei","劉備","lord",13,6,150,72,68,78,62,25,["shuangjian", "zhiliao", "guwu", "jili"]),
+         U("zhaoyun","趙雲","cav",11,6,160,90,80,68,92,25,["longdan", "tuji", "xuanfeng"]),
+         U("huangquan","黃權","str",12,5,130,58,66,94,70,25,["huoji", "zhiliao", "tieshi", "jili"]),
+         U("futong","傅彤","shield",11,5,185,86,92,54,60,25,["tieshi", "paoxiao"]),
+         U("shamoke","沙摩柯","fighter",11,7,182,96,76,42,76,25,["paoxiao", "xuanfeng"]),
+         U("fengxi","馮習","spear",12,7,170,88,80,56,68,25,["tuji", "tieshi"]),
+         U("zhangnan","張南","inf",14,6,170,90,78,52,68,25,["xuanfeng", "tuji"],0,5)],
+ enemy:[U("luxun","陸遜","str",3,6,410,86,88,102,82,27,["huoji", "luoshi", "hunluan", "zhiliao"],1),
+        U("zhuran","朱然","arc",4,4,270,96,80,72,76,26,["baibu", "qishi"]),
+        U("handang","韓當","heavycav",4,8,295,96,86,62,74,26,["feiqi", "xuanfeng"]),
+        U("xusheng","徐盛","shield",5,6,300,92,94,68,66,26,["tieshi", "paoxiao"]),
+        U("yl1","吳軍火攻營","str",6,4,200,56,68,96,68,25,["huoji", "duji"]),
+        U("yl2","吳軍火攻營","str",6,8,200,56,68,96,68,25,["huoji", "hunluan"]),
+        U("yl3","吳軍長槍兵","spear",6,6,255,92,84,42,66,25,["tuji"]),
+        U("yl4","吳軍截擊騎","cav",6,2,250,94,78,42,76,25,["tuji"]),
+        U("yl5","吳軍截擊騎","cav",6,9,250,94,78,42,76,25,["tuji"]),
+        U("yl6","吳軍強弩營","crossbow",3,5,225,96,72,46,70,25,["lianNu"]),
+        U("yl7","吳軍步兵","inf",4,7,250,92,82,42,66,25,["xuanfeng"])],
+ dlg:[["陸", "陸遜", "劉備連營七百里，皆紮於密林之中——兵法大忌！全軍放火，今夜便破蜀軍！"],
+      ["劉", "劉備", "大事不妙！東面連營火起，煙焰遮天！全軍切勿戀戰，向西殺出重圍，退入白帝城隘口！"],
+      ["趙", "趙雲", "主公莫慌！子龍為您開路，只要主公在十回合內抵達西側白帝城隘口，我軍便可脫險！"],
+      ["傅", "傅彤", "末將舉盾斷後，絕不讓吳軍火攻營近主公半步！"],
+      ["徐", "徐盛", "陸都督有令，死守渡橋，休教劉備逃回白帝城！"]],
+ win:["劉", "劉備", "總算殺出火海、安抵白帝城！此番敗績乃備之過……此後國事，當託付孔明！"]},
+{
+ name:"第十二章 · 南中平定戰", no:"第十二章", title:"南中平定戰", loc:"南中・盤蛇谷", battle:"南中平定戰", short:"七擒孟獲破藤甲", obj:"擊敗孟獲（攻心為上，火破藤甲）",
+ objType:"boss", leaderId:"zhugeliang", foeTint:"-red", sortieTurn:3,
+ map:["MM.FFF.S.~.FF.MM","M..F...S.~..F.GM","..===..F.~.===..",".G=..F.==B==..F.",
+      "..=..SS..~..F...","..=.F..H.~.FF.H.","..======B======.","..=.F..S.~..F...",
+      ".V=..SS..~..FF..","..===..F.~.===..","M..F...F.~..F.GM","MM.FFF.M.~.FF.MM"],
+ player:[U("zhugeliang","諸葛亮","str",2,6,135,48,66,102,70,27,["huoji", "luoshi", "zhiliao", "guwu", "hunluan"]),
+         U("zhaoyun","趙雲","cav",4,6,160,90,80,68,92,27,["longdan", "tuji", "xuanfeng"]),
+         U("weiyan","魏延","inf",5,6,172,92,76,56,72,27,["qinglong", "xuanfeng"],0,5),
+         U("wangping","王平","mount",4,5,175,90,86,68,76,27,["tieshi", "tuji"]),
+         U("madai","馬岱","cav",4,7,168,90,78,62,82,27,["feiqi", "tuji"]),
+         U("guanxing","關興","cav",3,5,170,92,80,64,78,27,["qinglong", "tuji"]),
+         U("zhangbao","張苞","inf",3,7,176,94,76,50,68,27,["paoxiao", "xuanfeng"],0,5)],
+ enemy:[U("menghuo","孟獲","fighter",14,6,445,100,90,48,72,29,["paoxiao", "xuanfeng", "wushuang"],1),
+        U("zhurong","祝融","arc",12,4,285,98,80,62,86,28,["baibu", "huoji"]),
+        U("wutugu","兀突骨","shield",11,6,350,96,106,32,54,28,["tieshi", "paoxiao"]),
+        U("duosi","朵思大王","str",13,8,215,56,72,96,68,28,["duji", "hunluan", "zhiliao"]),
+        U("nm1","南蠻藤甲兵","shield",10,5,275,90,96,36,56,27,["tieshi"]),
+        U("nm2","南蠻藤甲兵","shield",10,7,275,90,96,36,56,27,["tieshi"]),
+        U("nm3","南蠻象兵","heavycav",12,6,290,98,86,36,60,27,["feiqi"]),
+        U("nm4","南蠻山地兵","mount",10,2,255,94,80,42,74,27,["tuji"]),
+        U("nm5","南蠻山地兵","mount",10,9,255,94,80,42,74,27,["xuanfeng"]),
+        U("nm6","南蠻毒箭手","arc",12,2,230,96,72,48,72,27,["qishi", "duji"]),
+        U("nm7","南蠻巫師","str",13,5,200,54,70,94,66,27,["duji", "huoji"])],
+ dlg:[["諸", "諸葛亮", "先帝白帝託孤，今欲北伐中原，必先平定南中。孟獲雖勇，攻城為下，攻心為上。"],
+      ["王", "王平", "丞相，盤蛇谷林深沼險，兀突骨的藤甲兵刀槍難入，且朵思大王善用毒泉伏擊！"],
+      ["諸", "諸葛亮", "藤甲雖堅，桐油浸製最懼烈火。魏延誘敵深入，待第 3 回合火攻一發，藤甲必破！"],
+      ["孟", "孟獲", "諸葛村夫！抓了俺六回又如何，這回俺請來烏戈國藤甲精兵與祝融夫人，定叫你有來無回！"],
+      ["祝", "祝融", "飛刀神箭，看誰敢輕視南中豪傑！"],
+      ["兀", "兀突骨", "藤甲護體，刀斧不傷！隨我碾碎漢軍！"]],
+ win:["諸", "諸葛亮", "七擒七縱，孟獲終於心服！南中既定，大漢再無後顧之憂，北伐之師可發矣！"]},
+{
+ name:"第十三章 · 街亭之戰", no:"第十三章", title:"街亭之戰", loc:"街亭", battle:"街亭防守戰", short:"街亭斷後防守", obj:"堅守街亭水道營 8 回合（或擊敗張郃）",
+ objType:"defend", leaderId:"zhugeliang", foeTint:"-blue", defendTurns:8, sortieTurn:3, defendTile:{"x": 2, "y": 6, "name": "街亭水道營"},
+ map:["MMM.H..~..F..MMM","MM..H..~...==.MM","M.=====B===.=..M","..=.M..~..H.=...",
+      ".P=.H..~..F.==..",".P=...F~....=...",".PG====B=======.",".P=...F~....=...",
+      ".P=.H..~..F.==..",".V=.M..~..H.=...","M.=====B===.=..G","MMM....~..FF..MM"],
+ player:[U("zhugeliang","諸葛亮","str",3,6,135,48,66,102,70,29,["huoji", "luoshi", "zhiliao", "guwu", "hunluan"]),
+         U("wangping","王平","mount",6,6,175,90,86,68,76,29,["tieshi", "tuji", "guwu"]),
+         U("masu","馬謖","str",5,4,125,56,60,90,68,29,["luoshi", "huoji", "tieshi"]),
+         U("weiyan","魏延","inf",6,5,172,92,76,56,72,29,["qinglong", "xuanfeng"],0,5),
+         U("zhaoyun","趙雲","cav",6,7,160,90,80,68,92,29,["longdan", "tuji"]),
+         U("guanxing","關興","cav",4,5,170,92,80,64,78,29,["qinglong", "tuji"]),
+         U("zhangbao","張苞","inf",4,7,176,94,76,50,68,29,["paoxiao", "xuanfeng"],0,5)],
+ enemy:[U("zhanghe","張郃","heavycav",14,6,455,100,92,76,84,31,["feiqi", "xuanfeng", "tuji"],1),
+        U("simayi","司馬懿","str",13,5,250,64,80,104,76,30,["huoji", "luoshi", "hunluan", "zhiliao"]),
+        U("guohuai","郭淮","crossbow",12,3,275,96,84,78,74,30,["qishi", "lianNu"]),
+        U("shendan","申耽","spear",11,6,275,94,86,62,68,29,["tuji", "tieshi"]),
+        U("jt1","魏軍虎豹先鋒","heavycav",10,6,280,96,84,42,74,29,["feiqi"]),
+        U("jt2","魏軍精銳騎","cav",10,2,270,94,80,42,78,29,["tuji"]),
+        U("jt3","魏軍精銳騎","cav",10,10,270,94,80,42,78,29,["tuji"]),
+        U("jt4","魏軍盾衛","shield",11,5,285,90,92,42,60,29,["tieshi"]),
+        U("jt5","魏軍長槍兵","spear",11,7,275,94,86,42,66,29,["tuji"]),
+        U("jt6","魏軍強弩營","crossbow",12,8,240,98,74,46,70,29,["lianNu"]),
+        U("jt7","魏軍投石車","siege",13,7,220,100,72,46,52,29,[])],
+ dlg:[["馬", "馬謖", "末將違令屯兵南山，反遭張郃截斷汲道，致使前營大亂……罪該萬死！"],
+      ["王", "王平", "參軍莫再自責！快隨我退守街亭水道營，我軍沿三橋佈陣，尚能為大軍爭取撤退與反擊之機！"],
+      ["諸", "諸葛亮", "街亭一失，全局震動。幸得王平收攏殘兵、子龍與魏延趕赴斷後——務必死守水道營八回合！"],
+      ["張", "張郃", "馬謖竟敢棄道登山，真乃書生誤國！虎豹騎全速前進，奪下水道營，活捉諸葛亮！"],
+      ["司", "司馬懿", "張儁乂切忌孤軍輕進，王平在谷中恐有疑兵。穩步推進即可。"]],
+ win:["諸", "諸葛亮", "水道營未失，大軍全身而退！王平臨危不亂、功不可沒，而軍法如山，亮亦自請貶官以明紀律。"]},
+{
+ name:"第十四章 · 陳倉之戰", no:"第十四章", title:"陳倉之戰", loc:"陳倉", battle:"陳倉攻城戰", short:"陳倉攻城破關", obj:"占領陳倉城門（或擊敗郝昭）",
+ objType:"capture", leaderId:"zhugeliang", foeTint:"-blue", sortieTurn:4, captureTile:{"x": 12, "y": 6, "name": "陳倉城門"},
+ map:["MM..H...~..WWCCC","M.......~..WCCCC","..======B==WCCGC","...H=...~..WCCCC",
+      ".G..=...~..WWCCC","....=...~..W....","..======B===TCCC","....=...~..W....",
+      ".V..=...~..WWCCC","...H=...~..WCCCC","M.======B==WCCGC","MM..FF..~..WWCCC"],
+ player:[U("zhugeliang","諸葛亮","str",2,6,135,48,66,102,70,31,["huoji", "luoshi", "zhiliao", "guwu", "hunluan"]),
+         U("jiangwei","姜維","cav",5,6,178,94,86,90,84,31,["longdan", "feiqi", "guwu"]),
+         U("weiyan","魏延","inf",5,5,172,92,76,56,72,31,["qinglong", "xuanfeng"],0,5),
+         U("wangping","王平","mount",4,7,175,90,86,68,76,31,["tieshi", "tuji"]),
+         U("liaohua","廖化","spear",4,5,172,88,86,64,70,31,["tuji", "tieshi"]),
+         U("shusiege1","蜀軍霹靂車","siege",3,4,155,102,68,44,52,31,["qishi"]),
+         U("shusiege2","蜀軍衝車營","siege",3,8,160,102,72,44,52,31,["qishi"])],
+ enemy:[U("haozhao","郝昭","shield",14,6,470,96,108,86,68,33,["tieshi", "huoji", "paoxiao"],1),
+        U("caozhen","曹真","heavycav",10,2,325,96,92,76,74,32,["feiqi", "guwu"]),
+        U("wangshuang","王雙","heavycav",9,6,335,104,88,44,66,32,["wushuang", "tuji"]),
+        U("zhanghe","張郃","heavycav",10,10,320,98,90,76,82,32,["feiqi", "xuanfeng"]),
+        U("cc1","陳倉守城盾衛","shield",11,6,295,92,96,44,58,31,["tieshi"]),
+        U("cc2","陳倉火箭弩營","crossbow",12,5,255,100,76,48,72,31,["lianNu", "qishi"]),
+        U("cc3","陳倉火箭弩營","crossbow",12,7,255,100,76,48,72,31,["lianNu", "qishi"]),
+        U("cc4","魏軍長槍兵","spear",10,5,285,96,88,42,66,31,["tuji"]),
+        U("cc5","魏軍長槍兵","spear",10,7,285,96,88,42,66,31,["tuji"]),
+        U("cc6","魏軍城防砲車","siege",14,5,240,102,74,48,52,31,[]),
+        U("cc7","魏軍守城謀士","str",14,7,225,58,76,98,68,31,["huoji", "zhiliao", "tieshi"])],
+ dlg:[["諸", "諸葛亮", "二出祁山，必克陳倉！然郝昭深諳守城之道，我軍已備齊霹靂車與衝車營，專破城內敵軍！"],
+      ["姜", "姜維", "投石車在高地射程增至四格，且對城池與城門內敵軍傷害大增！末將願率前隊掩護攻城器械推進！"],
+      ["魏", "魏延", "王雙那廝持大刀在城外叫陣，正好拿他祭旗！"],
+      ["郝", "郝昭", "諸葛亮縱有雲梯衝車又如何？陳倉城垣堅固，火箭滾石齊備，誓與城池共存亡！"],
+      ["王", "王雙", "蜀軍小兒，誰敢近陳倉城門一步！"]],
+ win:["諸", "諸葛亮", "霹靂車轟開城垣，姜維與魏延奪下陳倉城門！關中門戶已開，北伐大有可為！"]},
+{
+ name:"第十五章 · 五丈原之戰", no:"第十五章", title:"五丈原之戰", loc:"五丈原", battle:"五丈原之戰", short:"五丈原最終堅守", obj:"堅守五丈原中軍帳 9 回合（或擊敗司馬懿）",
+ objType:"defend", leaderId:"zhugeliang", foeTint:"-blue", defendTurns:9, sortieTurn:3, defendTile:{"x": 2, "y": 6, "name": "五丈原中軍帳"},
+ map:["MM.FF..~..H.FF.M","M..F...~..=.G...","..=====B====..F.",".H.=...~..=.F...",
+      ".PP=.F.~..=..H..",".P.=...~..==....",".PG====B=======.",".P.=...~..==....",
+      ".PP=.F.~..=..H..",".V.=...~..=.F...","..=====B====..G.","MM.FF..~..FF..MM"],
+ player:[U("zhugeliang","諸葛亮","str",2,6,150,50,72,105,72,33,["huoji", "luoshi", "zhiliao", "guwu", "hunluan"]),
+         U("jiangwei","姜維","cav",6,6,178,94,86,90,84,33,["longdan", "feiqi", "guwu"]),
+         U("weiyan","魏延","inf",6,4,172,92,76,56,72,33,["qinglong", "xuanfeng"],0,5),
+         U("madai","馬岱","cav",6,8,168,90,78,62,82,33,["feiqi", "tuji"]),
+         U("wangping","王平","mount",5,5,175,90,86,68,76,33,["tieshi", "tuji"]),
+         U("liaohua","廖化","spear",5,7,172,88,86,64,70,33,["tuji", "tieshi"]),
+         U("yangyi","楊儀","transport",3,6,145,54,68,88,66,32,["zhiliao", "jili", "tieshi"])],
+ enemy:[U("simayi","司馬懿","str",14,6,470,78,94,106,80,35,["huoji", "luoshi", "hunluan", "zhiliao"],1),
+        U("simashi","司馬師","lord",12,5,345,96,92,92,80,34,["shuangjian", "guwu", "tieshi"]),
+        U("simazhao","司馬昭","cav",12,7,340,96,90,90,80,34,["feiqi", "xuanfeng"]),
+        U("guohuai","郭淮","crossbow",11,2,300,98,88,80,76,34,["baibu", "lianNu"]),
+        U("wz1","魏軍虎豹精騎","heavycav",10,6,310,98,88,44,76,33,["feiqi"]),
+        U("wz2","魏軍鐵騎","cav",10,3,300,96,84,44,80,33,["tuji"]),
+        U("wz3","魏軍鐵騎","cav",10,9,300,96,84,44,80,33,["tuji"]),
+        U("wz4","魏軍禁衛盾","shield",11,5,315,92,96,44,62,33,["tieshi"]),
+        U("wz5","魏軍長槍衛","spear",11,7,305,96,90,44,68,33,["tuji"]),
+        U("wz6","魏軍強弩營","crossbow",12,4,270,100,78,48,72,33,["qishi"]),
+        U("wz7","魏軍霹靂車","siege",13,8,250,104,76,48,54,33,[])],
+ dlg:[["諸", "諸葛亮", "秋風蕭瑟，將星搖落……亮鞠躬盡瘁，惟願於五丈原再布八陣，護我漢軍安穩周全。"],
+      ["姜", "姜維", "丞相切莫操勞！伯約已盡得丞相兵法真傳，今日誓與諸將死守五丈原中軍帳九回合！"],
+      ["王", "王平", "渭水三橋有我與魏延、馬岱把守，司馬懿休想越雷池一步！"],
+      ["司", "司馬懿", "聞孔明食少事煩，星象暗淡。司馬師、司馬昭隨我大軍壓境，探其虛實、一舉踏平蜀營！"],
+      ["司", "司馬師", "謹遵父命！全軍渡河，直撲中軍帳！"]],
+ win:["諸", "諸葛亮", "仲達終究忌憚八陣疑兵，不敢越五丈原一步……伯約，興復漢室之志，便託付於你了。"]},
+{
+ name:"第十六章 · 姜維北伐", no:"第十六章", title:"姜維北伐", loc:"洮西原野", battle:"洮西野戰", short:"洮西大破魏軍", obj:"擊敗王經",
+ objType:"boss", leaderId:"jiangwei", foeTint:"-blue", sortieTurn:2,
+ map:["FF..H..F....F..G","F......=...F.=..","..======..=====.",".G=..F.=H.=..=..",
+      "..=....=..=..F..","..=.FF.====..=..","..====...======.","..=..H.=..=..F..",
+      ".V=....=..=..=..","..======..=====.","F...F..=...F.=..","FF..FF....H..F.G"],
+ player:[U("jiangwei","姜維","cav",3,6,182,96,88,92,86,35,["longdan", "feiqi", "guwu", "zhiliao"]),
+         U("xiahoba","夏侯霸","heavycav",5,5,188,98,86,66,78,35,["feiqi", "xuanfeng"]),
+         U("zhangyi","張翼","inf",5,7,178,92,86,72,72,35,["paoxiao", "tieshi"],0,5),
+         U("liaohua","廖化","spear",4,5,176,90,88,66,72,35,["tuji", "tieshi"]),
+         U("fuqian","傅僉","heavycav",4,7,180,94,84,64,78,35,["feiqi", "tuji"]),
+         U("gofu","句扶","mount",3,4,176,92,84,62,76,35,["xuanfeng", "tuji"]),
+         U("jiangshu","蔣舒","crossbow",2,6,162,92,74,64,74,34,["qishi", "lianNu"])],
+ enemy:[U("wangjing","王經","lord",13,6,480,96,92,84,74,37,["shuangjian", "tieshi", "guwu"],1),
+        U("chentai","陳泰","heavycav",12,3,360,98,94,92,80,36,["feiqi", "guwu", "tieshi"]),
+        U("dengai","鄧艾","mount",12,9,365,98,94,96,84,36,["longdan", "huoji", "tuji"]),
+        U("tx1","魏軍雍州重騎","heavycav",10,6,325,100,90,46,76,35,["feiqi"]),
+        U("tx2","魏軍鐵騎","cav",10,4,315,98,86,46,80,35,["tuji"]),
+        U("tx3","魏軍鐵騎","cav",10,8,315,98,86,46,80,35,["tuji"]),
+        U("tx4","魏軍長槍陣","spear",11,5,320,98,92,46,70,35,["tuji"]),
+        U("tx5","魏軍盾衛","shield",11,7,330,94,98,46,64,35,["tieshi"]),
+        U("tx6","魏軍強弩營","crossbow",12,5,285,102,80,50,74,35,["lianNu"]),
+        U("tx7","魏軍謀士","str",13,5,255,62,80,100,72,35,["huoji", "zhiliao", "hunluan"]),
+        U("tx8","魏軍霹靂車","siege",14,7,265,106,78,50,56,35,[])],
+ dlg:[["姜", "姜維", "承先帝與丞相遺志，大軍再出隴右！王經輕進洮西原野，正宜野戰合圍，一戰破之！"],
+      ["夏", "夏侯霸", "哈哈！吾熟知魏軍陣法，願為先鋒鐵騎直貫中軍！"],
+      ["張", "張翼", "陳泰與鄧艾分踞南北兩翼，皆為勁敵，伯約切須提防側翼包抄！"],
+      ["王", "王經", "姜維屢犯邊境，今日於洮西決戰，看我大魏鐵騎踏平蜀軍！"],
+      ["鄧", "鄧艾", "王刺史切勿孤軍深入！姜維善用奇兵，待我與陳泰兩翼合擊！"]],
+ win:["姜", "姜維", "洮西大捷！王經敗走狄道，魏軍損兵折將，隴右震動！"]},
+{
+ name:"第十七章 · 劍閣之戰", no:"第十七章", title:"劍閣之戰", loc:"劍閣", battle:"劍閣天險戰", short:"一夫當關守劍閣", obj:"堅守劍閣關樓 9 回合（或擊敗鍾會）",
+ objType:"defend", leaderId:"jiangwei", foeTint:"-blue", defendTurns:9, sortieTurn:3, defendTile:{"x": 2, "y": 6, "name": "劍閣關樓"},
+ map:["MMMMMWW..MM..MMM","MMM..WH..M..H.MM","MM..=T====..==.M","M.H.=W..M...=..G",
+      ".P..=W.H..F.==..",".P..=W......=...",".PC==T=========.",".P..=W......=...",
+      ".P..=W.H..F.==..","M.H.=W..M...=..G","MM..=T====..==.M","MMMMMWW..MM..MMM"],
+ player:[U("jiangwei","姜維","cav",3,6,182,96,88,92,86,37,["longdan", "feiqi", "guwu", "zhiliao"]),
+         U("liaohua","廖化","spear",6,6,176,90,88,66,72,37,["tuji", "tieshi"]),
+         U("zhangyi","張翼","inf",5,6,178,92,86,72,72,37,["paoxiao", "tieshi"],0,5),
+         U("fuqian","傅僉","heavycav",4,5,180,94,84,64,78,37,["feiqi", "tuji"]),
+         U("dongjue","董厥","str",3,5,145,58,72,94,72,37,["luoshi", "zhiliao", "tieshi", "jili"]),
+         U("jiangbin","蔣斌","shield",4,7,188,88,94,72,64,37,["tieshi", "guwu"]),
+         U("shucross","蜀軍元戎弩營","crossbow",3,7,165,98,78,56,76,37,["lianNu", "qishi"])],
+ enemy:[U("zhonghui","鍾會","lord",14,6,510,96,94,102,82,39,["shuangjian", "huoji", "luoshi", "guwu"],1),
+        U("hulie","胡烈","heavycav",11,6,375,102,92,66,78,38,["feiqi", "xuanfeng"]),
+        U("weiguan","衛瓘","str",13,5,275,66,84,100,76,38,["huoji", "hunluan", "zhiliao"]),
+        U("tianxu","田續","spear",11,2,355,98,90,62,74,38,["tuji", "tieshi"]),
+        U("jg1","魏軍攻關盾衛","shield",10,6,350,96,100,48,66,37,["tieshi"]),
+        U("jg2","魏軍山地先鋒","mount",9,4,335,100,88,48,78,37,["tuji"]),
+        U("jg3","魏軍山地先鋒","mount",9,8,335,100,88,48,78,37,["xuanfeng"]),
+        U("jg4","魏軍長槍衛","spear",10,10,340,100,92,48,70,37,["tuji"]),
+        U("jg5","魏軍強弩營","crossbow",11,5,305,104,82,52,76,37,["lianNu"]),
+        U("jg6","魏軍強弩營","crossbow",11,7,305,104,82,52,76,37,["qishi"]),
+        U("jg7","魏軍霹靂車","siege",13,7,285,108,80,52,58,37,[])],
+ dlg:[["姜", "姜維", "一夫當關，萬夫莫開！鍾會十萬大軍兵臨劍閣，我軍據三道關門與絕壁天險，絕不退讓半步！"],
+      ["廖", "廖化", "老夫雖年邁，尚能執槍守中關！元戎弩營架於城垣後方，與董厥落石齊發！"],
+      ["張", "張翼", "只須死守劍閣關樓九回合，魏軍糧道綿長，必自退兵！"],
+      ["鍾", "鍾會", "姜維竟能及時退據劍閣？哼，天險又如何！胡烈、田續分攻三關，霹靂車猛轟關門！"],
+      ["衛", "衛瓘", "大將軍，劍閣地勢險要，須防滾木礌石。"]],
+ win:["姜", "姜維", "鍾會久攻劍閣不下、銳氣盡挫！只待回師截擊魏軍奇兵，益州可保！"]},
+{
+ name:"第十八章 · 成都保衛戰", no:"第十八章", title:"成都保衛戰", loc:"成都・綿竹", battle:"成都保衛戰", short:"護衛諸葛瞻守成都", obj:"確保諸葛瞻存活並堅守成都宮城 8 回合（或擊敗鄧艾）",
+ objType:"rescue", leaderId:"jiangwei", foeTint:"-blue", vipId:"zhugezhan", defendTurns:8, sortieTurn:3, defendTile:{"x": 2, "y": 6, "name": "成都宮城"},
+ map:["WWCCW..F~..FF..M","WCCCW...~...F...","WW=TW===B=====..","W.=W....~..F.=..",
+      "W.=W.H..~....=..","W.=W....~..F.=..","W.CT====B======.","W.=W....~..F.=..",
+      "W.=W.H..~....=..","WW=TW===B=====..","WCCCW...~...F.G.","WWCCW..F~..FF..M"],
+ player:[U("jiangwei","姜維","cav",5,6,182,96,88,92,86,39,["longdan", "feiqi", "guwu", "zhiliao"]),
+         U("zhugezhan","諸葛瞻","str",3,6,175,66,82,98,76,39,["huoji", "luoshi", "zhiliao", "tieshi"]),
+         U("zhugeshang","諸葛尚","cav",6,5,182,96,84,74,86,39,["longdan", "tuji"]),
+         U("huangchong","黃崇","spear",6,7,180,92,88,72,74,39,["tuji", "tieshi"]),
+         U("zhangzun","張遵","inf",5,4,178,92,86,70,74,39,["paoxiao", "xuanfeng"],0,5),
+         U("liaohua","廖化","spear",5,8,176,90,88,66,72,39,["tuji", "tieshi"]),
+         U("zhangyi","張翼","inf",4,6,178,92,86,72,72,39,["paoxiao", "tieshi"],0,5)],
+ enemy:[U("dengai","鄧艾","mount",14,6,535,102,96,100,86,41,["longdan", "huoji", "tuji", "guwu"],1),
+        U("dengzhong","鄧忠","heavycav",11,6,395,104,92,68,82,40,["feiqi", "xuanfeng"]),
+        U("shizuan","師纂","inf",11,2,375,100,92,70,76,40,["qinglong", "tieshi"]),
+        U("tianxu","田續","spear",11,9,375,100,92,64,76,40,["tuji", "tieshi"]),
+        U("cd1","魏軍偷渡奇兵","mount",10,5,360,102,90,50,80,39,["tuji"]),
+        U("cd2","魏軍偷渡奇兵","mount",10,7,360,102,90,50,80,39,["xuanfeng"]),
+        U("cd3","魏軍鐵騎","cav",10,2,355,100,88,50,82,39,["tuji"]),
+        U("cd4","魏軍盾衛","shield",11,5,370,98,102,50,66,39,["tieshi"]),
+        U("cd5","魏軍強弩營","crossbow",12,4,325,106,84,54,78,39,["lianNu"]),
+        U("cd6","魏軍謀士","str",13,5,290,68,84,102,76,39,["huoji", "hunluan", "zhiliao"]),
+        U("cd7","魏軍霹靂車","siege",13,7,305,110,82,54,60,39,[])],
+ dlg:[["諸", "諸葛瞻", "吾父子深受國恩，今鄧艾孤軍直逼成都，瞻誓死守城，絕不負先帝與父親之名！"],
+      ["姜", "姜維", "思遠勿憂！維已星夜回援，務必護住諸葛將軍與成都宮城八回合，耗盡鄧艾孤軍銳氣！"],
+      ["諸", "諸葛尚", "孩兒願隨姜大將軍衝殺在前，護衛父親周全！"],
+      ["鄧", "鄧艾", "姜維竟然趕回成都？無妨！我軍既已至此，鄧忠、師纂全力猛攻，破城門、斬諸葛瞻！"],
+      ["鄧", "鄧忠", "遵命！精兵隨我渡橋破城！"]],
+ win:["諸", "諸葛瞻", "成都宮城安然無恙，鄧艾孤軍受挫退走！大漢社稷保住了！"]},
+{
+ name:"第十九章 · 鄧艾偷渡陰平", no:"第十九章", title:"鄧艾偷渡陰平", loc:"陰平摩天嶺", battle:"陰平山地突襲戰", short:"陰平絕壁截鄧艾", obj:"10 回合內擊敗鄧艾（截斷山地奇兵）",
+ objType:"boss", leaderId:"jiangwei", foeTint:"-blue", turnLimit:10, sortieTurn:2,
+ map:["MMMM.M.~..MM.MMM","MMM..H.~..M.H.MM","MM.H===B===...MM","M.F.=M.~.M=H..M.",
+      ".G=.=H.~..=.F.G.","..=.=..~..=..M..","..====.B.=====..","..=.=..~..=..M..",
+      ".V=.=H.~..=.F.G.","M.F.=M.~.M=H..M.","MM.H===B===...MM","MMMM.M.~..MM.MMM"],
+ player:[U("jiangwei","姜維","mount",3,6,188,98,90,94,88,41,["longdan", "feiqi", "guwu", "zhiliao"]),
+         U("wudang","無當飛軍","mount",5,5,192,98,88,66,86,41,["tuji", "xuanfeng"]),
+         U("gofu","句扶","mount",5,7,186,96,88,66,82,41,["xuanfeng", "tuji"]),
+         U("liaohua","廖化","spear",4,5,182,94,90,68,76,41,["tuji", "tieshi"]),
+         U("zhangyi","張翼","inf",4,7,184,94,88,74,76,41,["paoxiao", "tieshi"],0,5),
+         U("zhugeshang","諸葛尚","mount",5,6,188,98,86,76,88,41,["longdan", "tuji"]),
+         U("fuqian","傅僉","arc",2,6,175,100,82,68,82,41,["baibu", "qishi"])],
+ enemy:[U("dengai","鄧艾","mount",13,6,565,104,98,102,88,43,["longdan", "huoji", "tuji", "guwu"],1),
+        U("dengzhong","鄧忠","mount",11,5,420,106,94,70,84,42,["feiqi", "xuanfeng"]),
+        U("shizuan","師纂","mount",11,7,405,102,94,72,80,42,["qinglong", "tieshi"]),
+        U("tianxu","田續","spear",11,6,395,102,94,66,78,42,["tuji", "tieshi"]),
+        U("yp1","陰平山地奇兵","mount",9,2,385,104,92,52,84,41,["tuji"]),
+        U("yp2","陰平山地奇兵","mount",9,10,385,104,92,52,84,41,["xuanfeng"]),
+        U("yp3","陰平攀崖死士","fighter",10,6,390,106,90,50,86,41,["paoxiao", "xuanfeng"]),
+        U("yp4","魏軍山地盾衛","shield",10,4,395,98,104,52,68,41,["tieshi"]),
+        U("yp5","魏軍山道強弩","crossbow",11,3,345,108,86,56,80,41,["lianNu"]),
+        U("yp6","魏軍山道強弩","crossbow",11,9,345,108,86,56,80,41,["qishi"]),
+        U("yp7","魏軍隨行謀士","str",12,6,310,70,86,104,78,41,["luoshi", "hunluan", "zhiliao"])],
+ dlg:[["姜", "姜維", "果然不出所料！鄧艾竟率精兵裹氈翻越陰平摩天嶺，妄圖奇襲腹地！"],
+      ["句", "句扶", "山嶺絕壁步步殺機，唯有我無當飛軍與山地兵能如履平地！"],
+      ["諸", "諸葛尚", "十回合內若不斬斷鄧艾奇兵，敵軍便將遁出山道！大將軍，請下令突襲！"],
+      ["鄧", "鄧艾", "陰平險道七百里，無人煙處竟有蜀軍設伏？姜伯約，你我宿命今日便在摩天嶺分個高下！"],
+      ["鄧", "鄧忠", "孩兒願為先鋒，殺開山道！"]],
+ win:["姜", "姜維", "鄧艾奇兵全軍覆沒，陰平天險安然無恙！魏軍再無退路，正是直搗洛陽、天下歸一之時！"]},
+{
+ name:"第二十章 · 最終章：天下歸一", no:"第二十章", title:"最終章：天下歸一", loc:"洛陽城外", battle:"洛陽大決戰", short:"天下歸一・興復漢室", obj:"同時控制洛陽三大據點（或擊敗司馬昭）",
+ objType:"control", leaderId:"jiangwei", foeTint:"-blue", sortieTurn:3, controlTiles:[{"x": 8, "y": 2, "name": "北邙營寨"}, {"x": 9, "y": 6, "name": "洛陽正門"}, {"x": 8, "y": 10, "name": "南郊糧倉"}],
+ map:["FF..H..F.W.WWCCC","F......=.W.WCCCC","..======GW.WCCGC",".G=..F.=.W.WCCCC",
+      "..=..H.=.W.WWCCC","..=....=....W...","..=====B=T==TCCC","..=....=....W...",
+      "..=..H.=.W.WWCCC",".V=..F.=.W.WCCCC","..======GW.WCCGC","FF..H..F.W.WWCCC"],
+ player:[U("jiangwei","姜維","lord",2,6,195,100,94,96,90,44,["shuangjian", "longdan", "guwu", "zhiliao"]),
+         U("zhugezhan","諸葛瞻","str",2,5,165,68,84,102,78,44,["huoji", "luoshi", "zhiliao", "hunluan"]),
+         U("xiahoba","夏侯霸","heavycav",5,3,195,102,90,68,82,44,["feiqi", "xuanfeng"]),
+         U("zhugeshang","諸葛尚","cav",5,6,192,100,88,76,90,44,["longdan", "tuji"]),
+         U("liaohua","廖化","spear",5,9,188,96,94,70,78,44,["tuji", "tieshi"]),
+         U("zhangyi","張翼","inf",4,4,188,96,92,76,78,44,["paoxiao", "xuanfeng"],0,5),
+         U("fuqian","傅僉","heavycav",4,8,190,98,90,68,82,44,["feiqi", "tuji"]),
+         U("shusiege1","蜀軍霹靂車","siege",3,7,170,108,76,52,56,44,["qishi"])],
+ enemy:[U("simazhao","司馬昭","lord",14,6,620,106,102,100,86,46,["shuangjian", "wushuang", "guwu", "tieshi"],1),
+        U("simashi","司馬師","lord",13,5,465,102,98,98,84,45,["shuangjian", "huoji", "tieshi"]),
+        U("zhonghui","鍾會","str",13,7,360,82,90,106,84,45,["huoji", "luoshi", "hunluan", "zhiliao"]),
+        U("jiachong","賈充","str",14,5,330,72,88,102,80,44,["duji", "hunluan", "zhiliao"]),
+        U("chentai","陳泰","heavycav",10,2,445,104,98,94,82,45,["feiqi", "guwu"]),
+        U("dengai","鄧艾","mount",10,10,450,104,98,102,86,45,["longdan", "huoji", "tuji"]),
+        U("ly1","洛陽禁衛盾","shield",9,6,430,100,108,54,70,44,["tieshi"]),
+        U("ly2","魏軍北邙槍衛","spear",8,2,415,104,96,54,74,44,["tuji"]),
+        U("ly3","魏軍南郊槍衛","spear",8,10,415,104,96,54,74,44,["tuji"]),
+        U("ly4","魏軍虎豹精騎","heavycav",10,5,420,106,94,54,80,44,["feiqi"]),
+        U("ly5","魏軍元戎強弩","crossbow",11,7,375,110,88,58,80,44,["lianNu"]),
+        U("ly6","魏軍洛陽砲車","siege",14,7,355,112,86,58,62,44,[])],
+ dlg:[["姜", "姜維", "自涿郡起兵至今，二十載征戰，終於兵臨洛陽城下！先帝與丞相在天之靈，且看今日大漢興復！"],
+      ["諸", "諸葛瞻", "洛陽城防森嚴，北有北邙營寨、中有洛陽正門、南有南郊糧倉。只要我軍同時控制三大據點，洛陽便不攻自破！"],
+      ["夏", "夏侯霸", "北邙營寨交給我的鐵騎！廖老將軍可取南郊糧倉，姜大將軍與諸葛尚直指洛陽正門！"],
+      ["廖", "廖化", "自黃巾之亂隨先帝轉戰至今，老夫能親見漢旗重立洛陽，此生無憾！"],
+      ["司", "司馬昭", "姜維竟然殺至洛陽城下！兄長、鍾會、鄧艾、陳泰，傳令禁衛全軍死守三大據點，絕不可讓蜀軍踏入神都！"],
+      ["司", "司馬師", "天下大勢在我司馬氏！全軍出擊，決一死戰！"]],
+ win:["姜", "姜維", "北邙、正門、南郊盡插漢旗，司馬昭伏誅！大漢重光，四海昇平，天下歸一！"]}
 ];
 
 /* ================= 狀態 ================= */
@@ -2009,6 +2558,52 @@ var $=function(id){return document.getElementById(id)};
 function key(x,y){return x+","+y}
 function inB(x,y){return x>=0&&x<W&&y>=0&&y<H}
 function tileAt(x,y){return STAGES[G.stage].map[y][x]}
+function leaderIdOf(idx){
+ var st=STAGES[idx!==undefined?idx:G.stage];
+ return (st&&st.leaderId)||"liubei";
+}
+function leaderUnit(){
+ var lid=leaderIdOf(G.stage);
+ return G.units.filter(function(u){return u.id===lid})[0]||
+  G.units.filter(function(u){return u.side==="player"&&u.hp>0})[0]||
+  G.units.filter(function(u){return u.side==="player"})[0];
+}
+function isEnemySpeaker(name){
+ if(!name)return false;
+ if(G.units.some(function(u){return u.side==="player"&&u.name===name}))return false;
+ if(G.units.some(function(u){return u.side==="enemy"&&u.name===name}))return true;
+ var st=STAGES[G.stage];
+ if(st&&st.player.some(function(u){return u.name===name}))return false;
+ if(st&&st.enemy.some(function(u){return u.name===name}))return true;
+ return ["程遠志","鄧茂","呂布","華雄","李傕","郭汜","李儒","夏侯惇","于禁","李典","程昱",
+  "張郃","許褚","曹洪","文聘","荀攸","曹操","張遼","徐晃","樂進","蔡瑁","曹仁","牛金","滿寵","陳矯",
+  "張任","劉璝","冷苞","夏侯淵","郭淮","杜襲","曹彰","司馬懿","呂蒙","陸遜","潘璋","朱然","韓當","徐盛",
+  "孟獲","祝融","兀突骨","朵思大王","申耽","郝昭","曹真","王雙","司馬師","司馬昭","王經","陳泰","鄧艾",
+  "鍾會","胡烈","衛瓘","田續","鄧忠","師纂","賈充"].indexOf(name)>=0;
+}
+function updateControlTiles(){
+ var st=STAGES[G.stage];
+ if(!st||st.objType!=="control"||!st.controlTiles)return;
+ if(!G.capturedTiles)G.capturedTiles={};
+ var changed=false;
+ st.controlTiles.forEach(function(ct){
+  var k=key(ct.x,ct.y);
+  var u=unitAt(ct.x,ct.y);
+  if(!u||u.hp<=0)return;
+  if(u.side==="player"&&!G.capturedTiles[k]){
+   G.capturedTiles[k]=true;changed=true;
+   SFX.heal();
+   log("<b>"+u.name+"</b> 成功占領戰略據點「"+ct.name+"」！","gold");
+   floatNum(u,"占領 "+ct.name,"levelUp");
+  }else if(u.side==="enemy"&&G.capturedTiles[k]){
+   G.capturedTiles[k]=false;changed=true;
+   SFX.miss();
+   log("<b>"+u.name+"</b> 奪回戰略據點「"+ct.name+"」！","bad");
+   floatNum(u,"據點失守","crit");
+  }
+ });
+ if(changed){drawMap();drawMini();renderSide();}
+}
 function rngOf(u){
  var rmax=u.rmax!==undefined?u.rmax:CLS[u.cls].rmax;
  try{if((u.cls==="arc"||u.cls==="siege")&&tileAt(u.x,u.y)==="H")rmax+=1}catch(e){}
@@ -2078,14 +2673,26 @@ var SFX={
    三章地圖底圖 assets/map1-3.webp、戰鬥背景與大廳場景。 */
 var NAMED={liubei:1,guanyu:1,zhangfei:1,zhaoyun:1,zhugeliang:1,mizhu:1,sunqian:1,chendao:1,
  jianyong:1,gongsun:1,cheng:1,deng:1,lvbu:1,huaxiong:1,lijue:1,guosi:1,liru:1,
- xiahoudun:1,yujin:1,lidian:1,chengyu:1,zhanghe:1,xuchu:1,caohong:1,wenpin:1,xunyou:1};
+ xiahoudun:1,yujin:1,lidian:1,chengyu:1,zhanghe:1,xuchu:1,caohong:1,wenpin:1,xunyou:1,
+ zhouyu:1,huanggai:1,caocao:1,zhangliao:1,xuhuang:1,yuejin:1,caimao:1,
+ weiyan:1,huangzhong:1,caoren:1,niujin:1,manchong:1,chenjiao:1,
+ pangtong:1,fazheng:1,maliang:1,zhangren:1,yanyan:1,yanyan_f:1,liugui:1,lengbao:1,
+ machao:1,xiahouyuan:1,guohuai:1,duxi:1,caozhang:1,simayi:1,
+ guanping:1,zhoucang:1,lvmeng:1,luxun:1,panzhang:1,zhuran:1,
+ huangquan:1,futong:1,shamoke:1,fengxi:1,zhangnan:1,handang:1,xusheng:1,
+ wangping:1,madai:1,guanxing:1,zhangbao:1,menghuo:1,zhurong:1,wutugu:1,duosi:1,
+ masu:1,shendan:1,jiangwei:1,liaohua:1,haozhao:1,caozhen:1,wangshuang:1,
+ yangyi:1,simashi:1,simazhao:1,xiahoba:1,zhangyi:1,fuqian:1,gofu:1,jiangshu:1,
+ wangjing:1,chentai:1,dengai:1,dongjue:1,jiangbin:1,zhonghui:1,hulie:1,weiguan:1,tianxu:1,
+ zhugezhan:1,zhugeshang:1,huangchong:1,zhangzun:1,dengzhong:1,shizuan:1,jiachong:1};
 function spriteURL(u){
  if(NAMED[u.id])return "assets/sprites/"+u.id+".webp";
  if(u.side==="enemy"){
-  /* 雜兵依章節換軍服色：黃巾黃／西涼紅／曹軍藍 */
-  var tint=G.stage===1?"-red":G.stage>=2?"-blue":"";
+  /* 雜兵依章節勢力換軍服色：黃巾黃／西涼・吳・益州・南蠻紅／曹魏・晉藍 */
+  var stS=STAGES[G.stage];
+  var tint=(stS&&stS.foeTint!==undefined)?stS.foeTint:(G.stage===1?"-red":G.stage>=2?"-blue":"");
   if(u.cls==="str")return "data:image/webp;base64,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";
-  if(u.cls==="cav"||u.cls==="heavycav")return "assets/sprites/foe-cav"+(G.stage>=2?"-blue":"")+".webp";
+  if(u.cls==="cav"||u.cls==="heavycav")return "assets/sprites/foe-cav"+(tint==="-blue"?"-blue":"")+".webp";
   return "assets/sprites/"+(["arc","crossbow","siege"].indexOf(u.cls)>=0?"foe-arc":"foe-inf")+tint+".webp";
  }
  return "assets/sprites/"+(["arc","crossbow","siege"].indexOf(u.cls)>=0?"gen-arc":
@@ -2099,7 +2706,18 @@ function portraitURL(u){
 var NAME2ID={"劉備":"liubei","關羽":"guanyu","張飛":"zhangfei","趙雲":"zhaoyun","諸葛亮":"zhugeliang",
  "糜竺":"mizhu","孫乾":"sunqian","陳到":"chendao","簡雍":"jianyong","公孫瓚":"gongsun","程遠志":"cheng","鄧茂":"deng","呂布":"lvbu",
  "華雄":"huaxiong","李傕":"lijue","郭汜":"guosi","李儒":"liru","夏侯惇":"xiahoudun","于禁":"yujin",
- "李典":"lidian","程昱":"chengyu","張郃":"zhanghe","許褚":"xuchu","曹洪":"caohong","文聘":"wenpin","荀攸":"xunyou"};
+ "李典":"lidian","程昱":"chengyu","張郃":"zhanghe","許褚":"xuchu","曹洪":"caohong","文聘":"wenpin","荀攸":"xunyou",
+ "周瑜":"zhouyu","黃蓋":"huanggai","曹操":"caocao","張遼":"zhangliao","徐晃":"xuhuang","樂進":"yuejin","蔡瑁":"caimao",
+ "魏延":"weiyan","黃忠":"huangzhong","曹仁":"caoren","牛金":"niujin","滿寵":"manchong","陳矯":"chenjiao",
+ "龐統":"pangtong","法正":"fazheng","馬良":"maliang","張任":"zhangren","嚴顏":"yanyan","劉璝":"liugui","冷苞":"lengbao",
+ "馬超":"machao","夏侯淵":"xiahouyuan","郭淮":"guohuai","杜襲":"duxi","曹彰":"caozhang","司馬懿":"simayi",
+ "關平":"guanping","周倉":"zhoucang","呂蒙":"lvmeng","陸遜":"luxun","潘璋":"panzhang","朱然":"zhuran",
+ "黃權":"huangquan","傅彤":"futong","沙摩柯":"shamoke","馮習":"fengxi","張南":"zhangnan","韓當":"handang","徐盛":"xusheng",
+ "王平":"wangping","馬岱":"madai","關興":"guanxing","張苞":"zhangbao","孟獲":"menghuo","祝融":"zhurong","兀突骨":"wutugu","朵思大王":"duosi",
+ "馬謖":"masu","申耽":"shendan","姜維":"jiangwei","廖化":"liaohua","郝昭":"haozhao","曹真":"caozhen","王雙":"wangshuang",
+ "楊儀":"yangyi","司馬師":"simashi","司馬昭":"simazhao","夏侯霸":"xiahoba","張翼":"zhangyi","傅僉":"fuqian","句扶":"gofu","蔣舒":"jiangshu",
+ "王經":"wangjing","陳泰":"chentai","鄧艾":"dengai","董厥":"dongjue","蔣斌":"jiangbin","鍾會":"zhonghui","胡烈":"hulie","衛瓘":"weiguan","田續":"tianxu",
+ "諸葛瞻":"zhugezhan","諸葛尚":"zhugeshang","黃崇":"huangchong","張遵":"zhangzun","鄧忠":"dengzhong","師纂":"shizuan","賈充":"jiachong"};
 function portraitForName(name,foe){
  return portraitURL({id:NAME2ID[name]||"",name:name,cls:"inf",side:foe?"enemy":"player"});
 }
@@ -2384,13 +3002,15 @@ function effAtk(u){
  var v=u.atk+(u.buffAtk||0);
  var zf=G.units.filter(function(t){return t.id==="zhangfei"&&t.hp>0})[0];
  if(zf&&u.side!==zf.side&&dist(u,zf)===1)v-=8;
- if(u.id==="xuchu"&&u.hp<u.maxhp*.5)v+=14;
+ if((u.id==="xuchu"||u.id==="weiyan"||u.id==="menghuo")&&u.hp<u.maxhp*.5)v+=14;
+ if((u.id==="machao"||u.id==="zhangliao"||u.id==="xiahoba")&&tileAt(u.x,u.y)==="=")v+=8;
  return v;
 }
 function effDef(u){
  var v=u.def-(u.debuffDef||0)+(u.buffDef||0);
  if(G.units.some(function(t){return t.hp>0&&t.side===u.side&&t!==u&&t.cls==="shield"&&dist(t,u)===1}))v+=5;
  if(u.id==="xiahoudun"&&u.hp<u.maxhp*.5)v+=12;
+ if((u.id==="caoren"||u.id==="haozhao"||u.id==="wangping"||u.id==="zhugezhan")&&"CGTV".indexOf(tileAt(u.x,u.y))>=0)v+=10;
  return v;
 }
 function physDamage(a,d,mult){
@@ -2408,21 +3028,24 @@ function physDamage(a,d,mult){
 function hitChance(a,d,skill){
  if(skill&&(skill.kind==="fire"||skill.kind==="rock"))return 95;
  var terr=TERRAIN[tileAt(d.x,d.y)];
- var ev=terr.ev+(d.id==="zhaoyun"?14:(d.id==="chendao"||d.id==="zhanghe")?10:0);
+ var ev=terr.ev+(d.id==="zhaoyun"?14:(d.id==="chendao"||d.id==="zhanghe"||d.id==="jiangwei"||d.id==="dengai")?10:0);
  return clamp(Math.round(93-ev-Math.max(0,d.agi-a.agi)*.45),45,98);
 }
 function critChance(a,d,skill){
- return clamp(8+Math.max(0,a.agi-d.agi)*.25+(skill&&skill.crit?skill.crit:0)+(a.id==="guanyu"?18:0)+(a.cls==="fighter"?12:0)+(morale(a)>85?8:0),3,65);
+ return clamp(8+Math.max(0,a.agi-d.agi)*.25+(skill&&skill.crit?skill.crit:0)+
+  (a.id==="guanyu"?18:(a.id==="huangzhong"||a.id==="xiahouyuan"||a.id==="zhurong")?15:0)+
+  (a.cls==="fighter"?12:0)+(morale(a)>85?8:0),3,65);
 }
 function skillDamage(a,d,sk){
  if(sk.kind==="fire"){
   var base=a.intl*1.02-effDef(d)*.28;
   if(tileAt(d.x,d.y)==="F")base*=1.55;
   if(tileAt(d.x,d.y)==="~"||tileAt(d.x,d.y)==="B")base*=.5;
-  if(a.id==="zhugeliang")base*=1.15;
+  if(["zhugeliang","zhouyu","pangtong","luxun"].indexOf(a.id)>=0)base*=1.15;
+  if(["wutugu","nm1","nm2"].indexOf(d.id)>=0)base*=1.45;
   return Math.max(8,Math.round(base));
  }
- if(sk.kind==="rock")return Math.max(10,Math.round((a.intl*1.22-effDef(d)*.32)*(a.id==="zhugeliang"?1.15:1)));
+ if(sk.kind==="rock")return Math.max(10,Math.round((a.intl*1.22-effDef(d)*.32)*(["zhugeliang","simayi","zhonghui"].indexOf(a.id)>=0?1.15:1)));
  if(sk.kind==="status")return Math.max(6,Math.round(a.intl*.45-effDef(d)*.15));
  return physDamage(a,d,sk.mult);
 }
@@ -3032,8 +3655,17 @@ hintActions();
 }
 async function onBoardClick(x,y){
 if(G.deploying){
- var clickedD=unitAt(x,y),z=DEPLOY_ZONE[G.stage];
+ var clickedD=unitAt(x,y),z=DEPLOY_ZONE[G.stage],stD=STAGES[G.stage];
  var inZone=x>=z.x0&&x<=z.x1&&y>=z.y0&&y<=z.y1&&TERRAIN[tileAt(x,y)].cost<99;
+ var isLockedVip=function(u){
+  return !!(u&&stD&&stD.vipId&&u.id===stD.vipId&&
+   !(u.x>=z.x0&&u.x<=z.x1&&u.y>=z.y0&&u.y<=z.y1));
+ };
+ if(clickedD&&clickedD.side==="player"&&isLockedVip(clickedD)){
+  G.sel=clickedD;renderUnits();renderSide();SFX.miss();
+  log(clickedD.name+"正受困城中，部署階段無法調離！","gold");
+  return;
+ }
  if(clickedD&&clickedD.side==="player"&&(!G.deploySelUnit||clickedD===G.deploySelUnit||!inZone)){
   G.deploySelUnit=clickedD;G.sel=clickedD;
   highlightDeploy();hl(x,y,"hl-cursor");
@@ -3062,6 +3694,7 @@ G.busy=true;G.prevPos={x:u.x,y:u.y};
 var path=pathTo(G.moveTiles,u,x,y);
 clearHL();
 await animateMove(u,path);
+updateControlTiles();
 G.busy=false;G.mode="menu";renderUnits();renderSide();menuActions(u);
 return;
 }
@@ -3289,10 +3922,15 @@ function checkEnd(){
 if(G.phase==="over")return true;
 var st=STAGES[G.stage];
 var boss=G.units.filter(function(u){return u.boss})[0];
-var liubei=G.units.filter(function(u){return u.id==="liubei"})[0];
+var lid=leaderIdOf(G.stage);
+var leader=G.units.filter(function(u){return u.id===lid})[0];
 var foesAlive=G.units.some(function(u){return u.side==="enemy"&&u.hp>0});
-if(liubei&&liubei.hp<=0){G._defeatReason="liubei";gameOver(false);return true}
-if(st&&st.objType==="defend"&&st.defendTile){
+if(leader&&leader.hp<=0){G._defeatReason="leader";gameOver(false);return true}
+if(st&&st.vipId){
+ var vip=G.units.filter(function(u){return u.id===st.vipId})[0];
+ if(vip&&vip.hp<=0){G._defeatReason="vip";gameOver(false);return true}
+}
+if(st&&st.defendTile){
  var dt=st.defendTile;
  var invader=G.units.filter(function(u){
   return u.side==="enemy"&&u.hp>0&&u.x===dt.x&&u.y===dt.y})[0];
@@ -3300,12 +3938,32 @@ if(st&&st.objType==="defend"&&st.defendTile){
   G._defeatReason="camp";G._campInvader=invader.name;
   gameOver(false);return true;
  }
- if(st.defendTurns&&G.turn>st.defendTurns){
-  G._winReason="defend";
-  gameOver(true);return true;
+}
+if(st&&st.defendTurns&&G.turn>st.defendTurns){
+ G._winReason="defend";
+ gameOver(true);return true;
+}
+if(st&&st.objType==="capture"&&st.captureTile){
+ var ct=st.captureTile;
+ var capturer=G.units.filter(function(u){
+  return u.side==="player"&&u.hp>0&&u.x===ct.x&&u.y===ct.y})[0];
+ if(capturer){G._winReason="capture";gameOver(true);return true}
+}
+if(st&&st.objType==="escape"&&st.escapeTile&&leader&&leader.hp>0){
+ if(leader.x===st.escapeTile.x&&leader.y===st.escapeTile.y){
+  G._winReason="escape";gameOver(true);return true;
  }
 }
+if(st&&st.objType==="control"&&st.controlTiles&&st.controlTiles.length){
+ updateControlTiles();
+ var allHeld=st.controlTiles.every(function(pt){
+  return G.capturedTiles&&G.capturedTiles[key(pt.x,pt.y)]});
+ if(allHeld){G._winReason="control";gameOver(true);return true}
+}
 if((boss&&boss.hp<=0)||!foesAlive){G._winReason="boss";gameOver(true);return true}
+if(st&&st.turnLimit&&G.turn>st.turnLimit){
+ G._defeatReason="turnLimit";gameOver(false);return true;
+}
 return false;
 }
 function saveRoster(){
@@ -3481,9 +4139,12 @@ function openTown(idx){
 }
 function renderTown(){
  var idx=G.townStage,st=STAGES[idx];
+ var lid=leaderIdOf(idx);
+ var lTemp=st.player.filter(function(t){return t.id===lid})[0]||st.player[0];
+ var lName=lTemp?lTemp.name:"主將";
  $("townTitle").textContent="城鎮整備 · "+st.loc;
  $("townSub").innerHTML="下一戰：<b style='color:var(--gold2)'>"+st.name+"</b>（勝利："+st.obj+
-  "）。編隊上限 "+st.player.length+" 人，劉備必須出戰；整備後進入部署階段，可調整站位。";
+  "）。編隊上限 "+st.player.length+" 人，"+lName+"必須出戰；整備後進入部署階段，可調整站位。";
  $("townRes").innerHTML=
   '<span class="chip">金 <b>'+G.gold+'</b></span>'+
   '<span class="chip">回春丹 <b>'+G.items.heal+'</b></span>'+
@@ -3501,9 +4162,10 @@ function renderTown(){
  bindTown(idx);
 }
 function townTeamHTML(idx){
- var pool=poolTemplates(idx);
+ var pool=poolTemplates(idx),st=STAGES[idx],lid=leaderIdOf(idx),vip=st&&st.vipId;
  return '<div class="genGrid">'+pool.map(function(t){
   var ps=previewStats(t),on=G.deploySel.indexOf(t.id)>=0;
+  var locked=(t.id===lid||t.id===vip);
   var eq=G.equips[t.id]||{};
   var eqTxt=Object.keys(eq).map(function(slot){return EQUIP[eq[slot]].name}).join("、");
   return '<div class="genCard'+(on?"":" off")+'">'+
@@ -3514,8 +4176,8 @@ function townTeamHTML(idx){
    "<br>武"+ps.atk+" 統"+ps.def+" 智"+ps.intl+" 敏"+ps.agi+
    (eqTxt?"<br>裝備："+eqTxt:"")+
    (PASSIVES[t.id]?"<br>被動「"+PASSIVES[t.id].name+"」":"")+"</div>"+
-   '<button class="gBtn" data-deploy="'+t.id+'"'+(t.id==="liubei"?" disabled":"")+">"+
-   (t.id==="liubei"?"主將 · 必須出戰":on?"✓ 出戰中（點選待命）":"待命（點選出戰）")+"</button>"+
+   '<button class="gBtn" data-deploy="'+t.id+'"'+(locked?" disabled":"")+">"+
+   (t.id===lid?"主將 · 必須出戰":t.id===vip?"護衛目標 · 必須出戰":on?"✓ 出戰中（點選待命）":"待命（點選出戰）")+"</button>"+
    "</div></div>";
  }).join("")+"</div>"+
  (idx>=2?'<p style="color:#b9c4de;line-height:1.7">後備武將孫乾、陳到可與關卡武將自由編隊；經驗、轉職與裝備都會保留。</p>'
@@ -3543,7 +4205,7 @@ function townShopHTML(){
 function townEquipHTML(idx){
  var pool=poolTemplates(idx);
  if(!G.equipTarget||!pool.some(function(t){return t.id===G.equipTarget}))
-  G.equipTarget="liubei";
+  G.equipTarget=leaderIdOf(idx);
  var t=pool.filter(function(x){return x.id===G.equipTarget})[0];
  var html='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">'+
   pool.map(function(x){
@@ -3703,7 +4365,18 @@ u.poison=0;u.burn=0;u.confuse=0;u.slow=0;u.moraleBonus=0;u.itemUsed=false;u.duel
 u.cha={liubei:99,guanyu:82,zhangfei:64,zhaoyun:88,zhugeliang:92,huangzhong:70,
  jianyong:76,gongsun:72,cheng:48,deng:42,lvbu:55,huaxiong:50,lijue:46,guosi:44,liru:58,
  xiahoudun:66,yujin:62,lidian:68,chengyu:60,mizhu:78,sunqian:72,chendao:66,
- zhanghe:74,xuchu:52,caohong:60,wenpin:68,xunyou:76}[u.id]||52;
+ zhanghe:74,xuchu:52,caohong:60,wenpin:68,xunyou:76,
+ zhouyu:94,huanggai:78,caocao:96,zhangliao:82,xuhuang:74,yuejin:66,caimao:58,
+ weiyan:64,caoren:80,niujin:56,manchong:74,chenjiao:68,
+ pangtong:86,fazheng:82,maliang:84,zhangren:76,yanyan:78,yanyan_f:78,
+ machao:86,xiahouyuan:72,guohuai:76,duxi:68,caozhang:68,simayi:88,
+ guanping:76,zhoucang:64,lvmeng:84,luxun:92,panzhang:58,zhuran:72,
+ huangquan:78,futong:72,shamoke:54,fengxi:66,zhangnan:64,handang:70,xusheng:78,
+ wangping:78,madai:74,guanxing:78,zhangbao:72,menghuo:76,zhurong:72,wutugu:52,duosi:54,
+ masu:68,shendan:58,jiangwei:86,liaohua:76,haozhao:82,caozhen:78,wangshuang:54,
+ yangyi:62,simashi:84,simazhao:82,xiahoba:76,zhangyi:74,fuqian:74,gofu:72,jiangshu:60,
+ wangjing:70,chentai:84,dengai:80,dongjue:74,jiangbin:70,zhonghui:80,hulie:70,weiguan:76,tianxu:56,
+ zhugezhan:84,zhugeshang:78,huangchong:76,zhangzun:74,dengzhong:70,shizuan:64,jiachong:58}[u.id]||52;
 if(side==="player"&&G.roster[u.id]){
 var r=G.roster[u.id];
 if(r.lv>=u.lv){u.lv=r.lv;u.exp=r.exp;u.maxhp=r.maxhp;u.hp=r.maxhp;
@@ -3718,7 +4391,7 @@ if(side==="enemy"&&ELITE[u.id])u.promoName=ELITE[u.id];
 if(side==="enemy"){
  u.aiMode=u.boss?"boss":["str","medic","musician","transport"].indexOf(u.cls)>=0?"support":
   ["arc","crossbow","siege"].indexOf(u.cls)>=0?"sniper":
-  ["deng","xl4","guosi","xl5","hj8","yujin"].indexOf(u.id)>=0?"defensive":"aggressive";
+  ["deng","xl4","guosi","xl5","hj8","yujin","caoren","haozhao","nj1","cc1","ly1","ly2","ly3"].indexOf(u.id)>=0?"defensive":"aggressive";
 }
 if(side==="player"){
  var eq=G.equips[u.id]||{};u.equipAdds={atk:0,def:0,intl:0,agi:0,hp:0,mp:0,mv:0};
@@ -3742,22 +4415,30 @@ return u;
 }
 function startStage(idx,deployIds){
 G.stage=idx;G.turn=1;G.phase="player";G.sel=null;G.mode="idle";G.busy=false;
-G.endConfirm=false;G.goldEarned=0;G.deploying=false;
+G.endConfirm=false;G.goldEarned=0;G.deploying=false;G.capturedTiles={};
 var st=STAGES[idx];
 var pool=poolTemplates(idx);
-var ids=deployIds&&deployIds.length?deployIds:st.player.map(function(t){return t.id});
-if(ids.indexOf("liubei")<0)ids=["liubei"].concat(ids);
-var spawns=st.player.map(function(t){return {x:t.x,y:t.y}});
+var lid=leaderIdOf(idx);
+var ids=deployIds&&deployIds.length?deployIds.slice():st.player.map(function(t){return t.id});
+if(ids.indexOf(lid)<0)ids=[lid].concat(ids);
+if(st.vipId&&ids.indexOf(st.vipId)<0){
+ if(ids.length>=st.player.length)ids.pop();
+ ids.splice(1,0,st.vipId);
+}
+var spawns=st.player.map(function(t){return {x:t.x,y:t.y,id:t.id}});
 var playerUnits=ids.slice(0,spawns.length).map(function(id,i){
  var t=pool.filter(function(x){return x.id===id})[0]||st.player[i];
  var c=JSON.parse(JSON.stringify(t));
- c.x=spawns[i].x;c.y=spawns[i].y;
+ var origSpawn=spawns.filter(function(s){return s.id===id})[0];
+ var sp=(st.vipId&&id===st.vipId&&origSpawn)?origSpawn:spawns[i];
+ c.x=sp.x;c.y=sp.y;
  return makeUnit(c,"player");
 });
 G.units=playerUnits.concat(st.enemy.map(function(t){return makeUnit(t,"enemy")}));
 $("title").style.display="none";
 $("town").style.display="none";
-$("stageWrap").className="theme"+idx;
+var themeIdx=idx<=3?idx:(idx===4||idx===10?4:(idx===6||idx===11?5:(idx===19?6:3)));
+$("stageWrap").className="theme"+themeIdx;
 $("log").innerHTML="";
 $("drawer").style.display="none";
 buildBoard();clearHL();renderSide();hintActions();
@@ -4339,7 +5020,7 @@ function buildBoard(){
  });
  drawMap();
  renderUnits();drawMini();
- var lb=G.units.filter(function(u){return u.id==="liubei"})[0];
+ var lb=leaderUnit();
  if(lb)showTerrain(lb.x,lb.y);
 }
 
@@ -4415,15 +5096,16 @@ function showUnitDetail(u){
 }
 function renderSide(){
  var st=STAGES[G.stage];
- var focus=G.sel||G.units.filter(function(u){return u.id==="liubei"})[0];
+ var focus=G.sel||leaderUnit();
  if(focus){
   var terr=TERRAIN[tileAt(focus.x,focus.y)];
   var sts=statusText(focus);
+  var armyName=leaderIdOf(G.stage)==="liubei"?"劉備軍":leaderIdOf(G.stage)==="zhugeliang"?"漢丞相軍":"大漢北伐軍";
   $("statsPanel").innerHTML=
    '<div class="stHead"><div class="stFace" id="stFaceBtn" title="點擊看詳細資料">'+
    '<img class="pix" alt="'+focus.name+'" src="'+portraitURL(focus)+'"></div>'+
    '<div><div class="stName">'+focus.name+' <span class="lv">Lv'+focus.lv+'</span></div>'+
-   '<div class="stSub">'+(focus.side==="player"?"劉備軍":"敵軍")+" · "+className(focus)+
+   '<div class="stSub">'+(focus.side==="player"?armyName:"敵軍")+" · "+className(focus)+
    (focus.promo?" ★":"")+"<br>地形 "+terr.name+(terr.def?" 防禦+"+terr.def+"%":"")+
    (canPromote(focus)?' · <b style="color:#f0cd7e">★ 可轉職</b>':"")+"</div>"+
    (PASSIVES[focus.id]?'<div class="stPassive">被動「'+PASSIVES[focus.id].name+"」</div>":"")+
@@ -4456,21 +5138,45 @@ function renderSide(){
   (G.deploying?"部署階段":G.phase==="player"?"我軍回合":G.phase==="enemy"?"敵軍回合":"戰鬥結束");
  var bossU=G.units.filter(function(u){return u.boss})[0];
  var unacted=G.units.filter(function(u){return u.side==="player"&&u.hp>0&&!u.acted}).length;
- var defendChips="";
- if(st.objType==="defend"&&st.defendTurns){
+ var missionChips="";
+ if(st.defendTurns){
   var rem=Math.max(1,st.defendTurns-G.turn+1);
-  defendChips='<span class="chip defendOk">防守倒數 <b>'+
+  missionChips+='<span class="chip defendOk">防守倒數 <b>'+
    (rem===1?"最後 1 回合":"剩餘 "+rem+" 回合")+"</b></span>";
   if(st.defendTile){
    var dt=st.defendTile;
    var nearFoe=G.units.some(function(u){
     return u.side==="enemy"&&u.hp>0&&Math.abs(u.x-dt.x)+Math.abs(u.y-dt.y)<=3});
-   defendChips+='<span class="chip '+(nearFoe?"defendWarn":"defendOk")+'">'+
+   missionChips+='<span class="chip '+(nearFoe?"defendWarn":"defendOk")+'">'+
     (nearFoe?"⚠ "+dt.name+"危急":dt.name+"安全")+"</span>";
   }
  }
+ if(st.turnLimit){
+  var remL=Math.max(1,st.turnLimit-G.turn+1);
+  missionChips+='<span class="chip '+(remL<=3?"limitWarn":"rescueChip")+'">限時 <b>'+
+   (remL===1?"最後 1 回合":"剩餘 "+remL+" 回合")+"</b></span>";
+ }
+ if(st.objType==="capture"&&st.captureTile){
+  missionChips+='<span class="chip captureChip">占領目標 <b>'+st.captureTile.name+"</b></span>";
+ }
+ if(st.objType==="escape"&&st.escapeTile){
+  missionChips+='<span class="chip escapeChip">突圍點 <b>'+st.escapeTile.name+"</b></span>";
+ }
+ if(st.vipId){
+  var vipU=G.units.filter(function(u){return u.id===st.vipId})[0];
+  if(vipU){
+   var lowVip=vipU.hp<vipU.maxhp*.4;
+   missionChips+='<span class="chip '+(lowVip?"defendWarn":"rescueChip")+'">護衛 '+vipU.name+
+    ' <b>'+Math.max(0,vipU.hp)+"/"+vipU.maxhp+"</b></span>";
+  }
+ }
+ if(st.objType==="control"&&st.controlTiles){
+  var held=st.controlTiles.filter(function(ct){
+   return G.capturedTiles&&G.capturedTiles[key(ct.x,ct.y)]}).length;
+  missionChips+='<span class="chip controlChip">據點控制 <b>'+held+" / "+st.controlTiles.length+"</b></span>";
+ }
  $("objBar").innerHTML='<span class="chip">勝利：<b>'+st.obj+"</b></span>"+
-  defendChips+
+  missionChips+
   (bossU?'<span class="chip">'+bossU.name+" 兵力 <b>"+Math.max(0,bossU.hp)+"/"+bossU.maxhp+"</b></span>":"")+
   (G.phase==="player"&&!G.deploying?'<span class="chip">未行動 <b>'+unacted+"</b> 人</span>":"");
  $("endTurnBtn").disabled=G.phase!=="player"||G.busy||G.deploying;
@@ -4815,7 +5521,21 @@ var DEFEAT_LINES={liubei:"大勢已去……先撤！",guanyu:"關某……暫�
  cheng:"黃天……不佑我……",lvbu:"哼，今日且饒你們！",huaxiong:"……",
  xiahoudun:"可惡……撤退！",jianyong:"先走為上！",
  zhanghe:"張飛之勇竟至於此……暫且收兵！",xuchu:"痛快！下次再與你決一高下！",
- caohong:"敵軍守勢太固，先撤！",wenpin:"當陽橋竟攻不下……退兵！",xunyou:"計窮矣，速退！"};
+ caohong:"敵軍守勢太固，先撤！",wenpin:"當陽橋竟攻不下……退兵！",xunyou:"計窮矣，速退！",
+ caocao:"赤壁之火……可恨！速撤華容道！",zhangliao:"敵勢正盛，掩護丞相撤退！",
+ xuhuang:"陣勢已亂，暫且收兵！",zhouyu:"公瑾竟受創於此……先退！",huanggai:"老夫已盡力了……",
+ caoren:"南郡守不住了……撤！",niujin:"殺不進去……退兵！",
+ weiyan:"哼，暫且退後整隊！",huangzhong:"老夫失手了……撤！",
+ pangtong:"落鳳坡竟如此險惡……先撤！",fazheng:"此陣有變，速退！",zhangren:"益州氣數……難道已盡？",
+ xiahouyuan:"老匹夫黃忠……竟然……",machao:"西涼鐵騎暫且收兵！",
+ caozhang:"蜀軍竟如此頑強……退！",simayi:"孔明之計……暫且退兵！",
+ lvmeng:"功虧一簣……退回江陵！",luxun:"火勢已過，收兵再圖！",
+ menghuo:"不服！再抓俺一回試試！",zhurong:"可惡的漢軍，先撤！",wutugu:"藤甲……竟怕火攻……",
+ wangping:"先退守本陣！",masu:"末將有罪……先退！",haozhao:"陳倉城防竟破……",
+ wangshuang:"好痛快的一戰……撤！",jiangwei:"北伐未竟，先退整軍！",
+ wangjing:"洮西大敗……速退狄道！",zhonghui:"劍閣天險難越……收兵！",
+ dengai:"陰平奇襲竟被識破……",dengzhong:"父親先走，孩兒斷後！",
+ zhugezhan:"瞻無愧先父……",simazhao:"不可能……洛陽竟然守不住！",simashi:"大魏氣數……"};
 async function onDefeat(u){
  log("<b>"+u.name+"</b> 敗退撤退！",u.side==="player"?"bad":"gold");
  if(u.side==="enemy"&&!u._rewarded){u._rewarded=true;G.kills++;G.gold+=120;
@@ -4927,10 +5647,24 @@ document.addEventListener("error",function(e){
 var _showTerrain=showTerrain;
 showTerrain=function(x,y){
  G.lastHover={x:x,y:y};_showTerrain(x,y);
- var st=STAGES[G.stage];
- if(st&&st.defendTile&&st.defendTile.x===x&&st.defendTile.y===y){
-  var ch=$("terrainChip");
-  if(ch)ch.innerHTML+=' · <b style="color:#ffd94d">★防守據點（'+st.defendTile.name+'，不可失守）</b>';
+ var st=STAGES[G.stage],ch=$("terrainChip");
+ if(!st||!ch)return;
+ if(st.defendTile&&st.defendTile.x===x&&st.defendTile.y===y){
+  ch.innerHTML+=' · <b style="color:#ffd94d">★防守據點（'+st.defendTile.name+'，不可失守）</b>';
+ }
+ if(st.captureTile&&st.captureTile.x===x&&st.captureTile.y===y){
+  ch.innerHTML+=' · <b style="color:#56e0ff">★攻城目標（'+st.captureTile.name+'，踏入即勝）</b>';
+ }
+ if(st.escapeTile&&st.escapeTile.x===x&&st.escapeTile.y===y){
+  ch.innerHTML+=' · <b style="color:#58f0a8">★突圍目標（'+st.escapeTile.name+'，主將抵達即勝）</b>';
+ }
+ if(st.controlTiles){
+  st.controlTiles.forEach(function(ct){
+   if(ct.x===x&&ct.y===y){
+    var own=G.capturedTiles&&G.capturedTiles[key(ct.x,ct.y)];
+    ch.innerHTML+=' · <b style="color:'+(own?"#ffd94d":"#ff8a75")+'">★戰略據點（'+ct.name+' · '+(own?"漢軍控制中":"待占領")+'）</b>';
+   }
+  });
  }
 };
 function refreshTerrainChip(){
@@ -5238,8 +5972,7 @@ nextDlg=function(){
  }
  var line=G.dlgQueue.shift();
  G.dlgHistory.push(line[1]+"："+line[2]);
- var isFoe=["程遠志","鄧茂","呂布","華雄","李傕","郭汜","李儒","夏侯惇","于禁","李典","程昱",
-  "張郃","許褚","曹洪","文聘","荀攸"].indexOf(line[1])>=0;
+ var isFoe=isEnemySpeaker(line[1]);
  $("prologueScene").classList.toggle("foeScene",isFoe);
  $("dlgFace").innerHTML='<img class="pix" alt="'+line[1]+'" src="'+
   portraitForName(line[1],isFoe)+'">';
@@ -5690,7 +6423,7 @@ function runV2Tests(){
    "預覽 "+p2.perHit+"、命中 "+p2.hit+"%");
  }
  /* 移動不可穿河牆 */
- var lb=G.units.filter(function(u){return u.id==="liubei"})[0];
+ var lb=leaderUnit();
  if(lb){
   var range=moveRange(lb),bad=Object.keys(range.cost).filter(function(k){
    var q=k.split(",");return TERRAIN[tileAt(+q[0],+q[1])].cost>=99});
@@ -6120,8 +6853,7 @@ document.addEventListener("mouseleave",function(){
 var _renderSide21=renderSide;
 renderSide=function(){
  _renderSide21();
- var focus=G.sel||
-  G.units.filter(function(u){return u.id==="liubei"})[0];
+ var focus=G.sel||leaderUnit();
  var panel=$("statsPanel");
  if(focus&&panel){
   var old=panel.querySelector(".statusList");
@@ -6572,6 +7304,7 @@ endPlayerTurn=async function(){
  if(checkEnd())return;
  setState("TurnTransition");
  G.turn++;G.totalTurns++;
+ if(checkEnd())return;
  if(G.turn>1){var tc=$("tutorialCard");if(tc)tc.style.display="none"}
  G.units.forEach(function(u){
   if(u.side==="player"){u.acted=false;u._confused=false;u._stunned=false}});
@@ -6876,8 +7609,7 @@ var _nextDlg21=nextDlg;
 nextDlg=function(){
  _nextDlg21();
  var who=$("dlgWho").textContent;
- var isFoe=["程遠志","鄧茂","呂布","華雄","李傕","郭汜","李儒",
-  "夏侯惇","于禁","李典","程昱","張郃","許褚","曹洪","文聘","荀攸"].indexOf(who)>=0;
+ var isFoe=isEnemySpeaker(who);
  var camp=$("dlgCamp");
  if(!camp){
   camp=document.createElement("span");camp.id="dlgCamp";
@@ -6954,7 +7686,7 @@ function equipDelta(curId,newId){
 townEquipHTML=function(idx){
  var pool=poolTemplates(idx);
  if(!G.equipTarget||!pool.some(function(t){return t.id===G.equipTarget}))
-  G.equipTarget="liubei";
+  G.equipTarget=leaderIdOf(idx);
  var t=pool.filter(function(x){return x.id===G.equipTarget})[0];
  var ps=previewStats(t);
  var html='<p style="color:#cfd9ec;line-height:1.7;margin:0 0 10px">'+
@@ -7275,19 +8007,48 @@ showDevReport=function(){
 G.animMode="important"; /* 預設僅擊殺/技能/主將切過場 */
 G.cleared={};G.turnSnapshot=null;G.skipEnemy=false;G.spaceHeld=false;
 G.enemyFocus={};G.phaseStartHp={};G.stageEventFired={};G.fireBoost=false;
-var REC_LV=[13,21,29,34];
+var REC_LV=[1,4,8,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,44];
 var EXTRA_OBJ=[
  {text:"額外目標：全軍無人敗退通關（獎勵金 +200）",
-  check:function(){return !G.units.some(function(u){
-   return u.side==="player"&&u.hp<=0})},gold:200},
+  check:function(){return !G.units.some(function(u){return u.side==="player"&&u.hp<=0})},gold:200},
  {text:"額外目標：擊敗華雄（獎勵金 +200）",
-  check:function(){var u=G.units.filter(function(t){return t.id==="huaxiong"})[0];
-   return !!u&&u.hp<=0},gold:200},
+  check:function(){var u=G.units.filter(function(t){return t.id==="huaxiong"})[0];return !!u&&u.hp<=0},gold:200},
  {text:"額外目標：以火計命中夏侯惇（獎勵金 +200）",
   check:function(){return !!G._fireHitBoss},gold:200},
  {text:"額外目標：守住陣線並擊敗許褚（獎勵金 +300）",
-  check:function(){var u=G.units.filter(function(t){return t.id==="xuchu"})[0];
-   return !!u&&u.hp<=0},gold:300}
+  check:function(){var u=G.units.filter(function(t){return t.id==="xuchu"})[0];return !!u&&u.hp<=0},gold:300},
+ {text:"額外目標：以火計命中曹操（獎勵金 +300）",
+  check:function(){return !!G._fireHitBoss},gold:300},
+ {text:"額外目標：8 回合內攻克南郡城門或擊敗曹仁（獎勵金 +300）",
+  check:function(){return G.turn<=8},gold:300},
+ {text:"額外目標：龐統平安存活並通關（獎勵金 +300）",
+  check:function(){var u=G.units.filter(function(t){return t.id==="pangtong"})[0];return !!u&&u.hp>0},gold:300},
+ {text:"額外目標：7 回合內斬殺夏侯淵（獎勵金 +350）",
+  check:function(){return G.turn<=7},gold:350},
+ {text:"額外目標：防守反擊並擊敗曹彰（獎勵金 +350）",
+  check:function(){var u=G.units.filter(function(t){return t.id==="caozhang"})[0];return !!u&&u.hp<=0},gold:350},
+ {text:"額外目標：通關時關羽兵力維持 ≥50%（獎勵金 +400）",
+  check:function(){var u=G.units.filter(function(t){return t.id==="guanyu"})[0];return !!u&&u.hp>=u.maxhp*.5},gold:400},
+ {text:"額外目標：8 回合內成功突圍至白帝城隘口（獎勵金 +400）",
+  check:function(){return G.turn<=8},gold:400},
+ {text:"額外目標：以火計命中兀突骨或孟獲（獎勵金 +400）",
+  check:function(){return !!(G._fireHitBoss||G._fireHitRattan)},gold:400},
+ {text:"額外目標：堅守水道營且馬謖未敗退（獎勵金 +450）",
+  check:function(){var u=G.units.filter(function(t){return t.id==="masu"})[0];return !!u&&u.hp>0},gold:450},
+ {text:"額外目標：攻城器械建功且全軍無人敗退（獎勵金 +450）",
+  check:function(){return !!G._siegeHit&&!G.units.some(function(u){return u.side==="player"&&u.hp<=0})},gold:450},
+ {text:"額外目標：通關時諸葛亮兵力維持 ≥50%（獎勵金 +500）",
+  check:function(){var u=G.units.filter(function(t){return t.id==="zhugeliang"})[0];return !!u&&u.hp>=u.maxhp*.5},gold:500},
+ {text:"額外目標：8 回合內擊敗王經（獎勵金 +500）",
+  check:function(){return G.turn<=8},gold:500},
+ {text:"額外目標：全軍無人敗退守住劍閣（獎勵金 +550）",
+  check:function(){return !G.units.some(function(u){return u.side==="player"&&u.hp<=0})},gold:550},
+ {text:"額外目標：護住諸葛瞻並擊敗鄧忠（獎勵金 +550）",
+  check:function(){var u=G.units.filter(function(t){return t.id==="dengzhong"})[0];return !!u&&u.hp<=0},gold:550},
+ {text:"額外目標：7 回合內截殺鄧艾（獎勵金 +600）",
+  check:function(){return G.turn<=7},gold:600},
+ {text:"額外目標：同時控制洛陽三大據點或 10 回合內擊破司馬昭（獎勵金 +1000）",
+  check:function(){return G._winReason==="control"||G.turn<=10},gold:1000}
 ];
 /* 第三章敵軍後撤：距部署區至少 5 格 */
 (function(){
@@ -7297,18 +8058,10 @@ var EXTRA_OBJ=[
   if(pos[t.id]){t.x=pos[t.id][0];t.y=pos[t.id][1]}});
 })();
 
-/* ---- 等級連貫：跳章進入時兵力/能力隨等級成長（循序遊玩由養成承接） ---- */
+/* ---- 等級連貫：統一由 V4.1 makeUnit 依 Lv1 單一公式計算，避免 Lv>13 重複疊加 ---- */
 var _makeUnit4=makeUnit;
 makeUnit=function(t,side){
- var u=_makeUnit4(t,side);
- if(side==="player"&&t.lv>13&&!(G.roster[u.id]&&G.roster[u.id].lv>=t.lv)){
-  var d=t.lv-13;
-  u.maxhp+=d*4;u.hp=u.maxhp;
-  u.atk+=Math.round(d*.7);u.def+=Math.round(d*.6);
-  u.intl+=Math.round(d*.5);u.agi+=Math.round(d*.5);
-  u.maxmp+=Math.round(d*.8);u.mp=u.maxmp;
- }
- return u;
+ return _makeUnit4(t,side);
 };
 /* 戰術深度：背襲 / 道路衝鋒（預覽與結算共用 physDamage） */
 var _physDamage4=physDamage;
@@ -8081,8 +8834,8 @@ showWarReport=function(data){
  });
  return p.then(function(){
   if(G._reportLocate){G._reportLocate=false;return}
-  var lb=G.units.filter(function(u){return u.id==="liubei"&&u.hp>0})[0];
-  if(lb)focusCamera(lb);
+  var lb=leaderUnit();
+  if(lb&&lb.hp>0)focusCamera(lb);
  });
 };
 
@@ -8093,6 +8846,7 @@ function takeTurnSnapshot(){
   turn:G.turn,stage:G.stage,gold:G.gold,kills:G.kills,
   goldEarned:G.goldEarned,items:JSON.parse(JSON.stringify(G.items)),
   units:JSON.parse(JSON.stringify(G.units)),
+  capturedTiles:JSON.parse(JSON.stringify(G.capturedTiles||{})),
   battleLog:G.battleLog.slice(),roundTurn:G.roundTurn
  };
 }
@@ -8101,13 +8855,14 @@ function restoreTurnSnapshot(){
  G.turn=s.turn;G.gold=s.gold;G.kills=s.kills;G.goldEarned=s.goldEarned;
  G.items=JSON.parse(JSON.stringify(s.items));
  G.units=JSON.parse(JSON.stringify(s.units));
+ G.capturedTiles=JSON.parse(JSON.stringify(s.capturedTiles||{}));
  G.battleLog=s.battleLog.slice();G.roundTurn=s.roundTurn;
  G.phase="player";G.sel=null;G.mode="idle";G.busy=false;G.skipEnemy=false;
  G.actingUnit=null;G._threatCache=null;G.dangerCache=null;
  G._defeatReason=null;G._campInvader=null;G._winReason=null;
  buildBoard();clearHL();applyThreat();renderUnits();renderSide();
  hintActions();setState("PlayerIdle");
- var lb=G.units.filter(function(u){return u.id==="liubei"})[0];
+ var lb=leaderUnit();
  if(lb)panToTile(lb.x,lb.y,true);
  log("已回到第 "+s.turn+" 回合開始前，重新部署。","gold");
  return true;
@@ -8118,7 +8873,13 @@ gameOver=function(win){
   G.cleared[G.stage]=true;
   var st=STAGES[G.stage];
   if(G._winReason==="defend"&&st&&st.defendTile){
-   log("成功堅守"+st.defendTile.name+"滿 "+st.defendTurns+" 回合，百姓全數安渡長江！","gold");
+   log("成功堅守"+st.defendTile.name+"滿 "+st.defendTurns+" 回合，守城任務大功告成！","gold");
+  }else if(G._winReason==="capture"&&st&&st.captureTile){
+   log("我軍成功占領「"+st.captureTile.name+"」，破關奪城大捷！","gold");
+  }else if(G._winReason==="escape"&&st&&st.escapeTile){
+   log("主將安全突圍抵達「"+st.escapeTile.name+"」，全軍脫險！","gold");
+  }else if(G._winReason==="control"&&st&&st.controlTiles){
+   log("我軍同時掌控洛陽全部 "+st.controlTiles.length+" 座戰略據點，天下歸一！","gold");
   }
   var extra=EXTRA_OBJ[G.stage];
   if(extra&&extra.check()&&!G._extraAwarded){
@@ -8134,29 +8895,39 @@ gameOver=function(win){
  renderUnits();renderSide();
  var stLose=STAGES[G.stage];
  var campLost=G._defeatReason==="camp"&&stLose&&stLose.defendTile;
- var lb=G.units.filter(function(u){return u.id==="liubei"})[0];
+ var vipLost=G._defeatReason==="vip"&&stLose&&stLose.vipId;
+ var limitLost=G._defeatReason==="turnLimit"&&stLose&&stLose.turnLimit;
+ var lid=leaderIdOf(G.stage);
+ var lb=G.units.filter(function(u){return u.id===lid})[0]||leaderUnit();
+ var lbName=lb?lb.name:"主將";
+ var vipU=vipLost?G.units.filter(function(u){return u.id===stLose.vipId})[0]:null;
+ var vipName=vipU?vipU.name:"護衛目標";
  var killerEv=null;
  for(var i=G.battleLog.length-1;i>=0;i--){
   var ev=G.battleLog[i];
-  if(ev.targetId==="liubei"&&ev.kill){killerEv=ev;break}
+  if((ev.targetId===lid||(vipLost&&ev.targetId===stLose.vipId))&&ev.kill){killerEv=ev;break}
  }
  var pLeft=G.units.filter(function(u){return u.side==="player"&&u.hp>0}).length;
  var eLeft=G.units.filter(function(u){return u.side==="enemy"&&u.hp>0}).length;
  var dg=lb?dangerAt(lb,lb.x,lb.y):{count:0};
  var tip=campLost?
-  "敵軍突破防線踏入"+stLose.defendTile.name+"！讓張飛、關羽卡住當陽橋口，趙雲策應北溪橋，並留武將駐守營寨或營寨前道路。":
-  dg.count>=3?
-   "劉備站在 "+dg.count+" 隊敵軍的攻擊範圍內，下次讓他留在後排，"+
-   "或先用盾兵／槍兵擋住敵軍路線。":
-   dg.count>0?"劉備身邊仍有 "+dg.count+" 隊敵軍可攻擊他，"+
-    "下次先清掉近身敵軍，或用治療與鐵壁保住主將。":
-    "主將孤立無援時最危險：讓關羽、張飛貼身護衛，"+
-    "軍師在後排治療與鼓舞。";
+  "敵軍突破防線踏入"+stLose.defendTile.name+"！善用橋口、城門與盾槍兵卡位，並留武將固守據點。":
+  vipLost?
+   vipName+"兵力耗盡！善用城池防禦與治療／鐵壁保住"+vipName+"，援軍儘速突破接應。":
+   limitLost?
+    "未能在 "+stLose.turnLimit+" 回合限時內達成目標！下次優先集中火力開路，或善用鼓舞與突襲技能推進。":
+    dg.count>=3?
+     lbName+"站在 "+dg.count+" 隊敵軍的攻擊範圍內，下次讓他留在後排，或先用盾兵／槍兵擋住敵軍路線。":
+     dg.count>0?lbName+"身邊仍有 "+dg.count+" 隊敵軍可攻擊他，下次先清掉近身敵軍，或用治療與鐵壁保住主將。":
+      "主將孤立無援時最危險：讓前鋒武將貼身護衛，軍師在後排治療與鼓舞。";
  var causeTxt=campLost?
   (G._campInvader||"敵軍")+" 占領了"+stLose.defendTile.name:
-  (killerEv?killerEv.actorName+" 以"+(killerEv.skillName||"攻擊")+"擊敗劉備":"劉備兵力耗盡");
+  vipLost?(killerEv?killerEv.actorName+" 以"+(killerEv.skillName||"攻擊")+"擊敗"+vipName:vipName+"敗退"):
+  limitLost?"超過 "+stLose.turnLimit+" 回合限時，未能完成戰略目標":
+  (killerEv?killerEv.actorName+" 以"+(killerEv.skillName||"攻擊")+"擊敗"+lbName:lbName+"兵力耗盡");
+ var subBanner=campLost?stLose.defendTile.name+"失守":vipLost?vipName+"敗退":limitLost?"限時已到":lbName+"敗退";
  SFX.lose();
- banner("敗 北",campLost?stLose.defendTile.name+"失守":"劉備敗退",1100).then(function(){
+ banner("敗 北",subBanner,1100).then(function(){
   showModal("敗北",
    '<div class="defeatCause"><b>敗因</b>：'+causeTxt+
    "（第 "+G.turn+" 回合）。<br>我軍尚存 "+pLeft+" 隊 · 敵軍尚存 "+
@@ -8175,30 +8946,56 @@ gameOver=function(win){
 var _startStage4=startStage;
 startStage=function(idx,deployIds){
  _startStage4(idx,deployIds);
- G._extraAwarded=false;G._fireHitBoss=false;G.stageEventFired={};
+ G._extraAwarded=false;G._fireHitBoss=false;G._fireHitRattan=false;G._siegeHit=false;
+ G.stageEventFired={};G.capturedTiles={};
  G.fireBoost=false;G.turnSnapshot=null;G._threatCache=null;
  G._defeatReason=null;G._campInvader=null;G._winReason=null;
- /* 第三章第一回合只有先鋒 2–3 隊推進 */
- if(idx===2){
-  G.units.forEach(function(u){
-   if(u.side==="enemy"&&["cj3","cj4","cj2"].indexOf(u.id)<0)
-    u.holdUntil=2;
-  });
-  log("曹軍先鋒逼近，主力第 2 回合起投入。善用森林火計，但勿孤軍深入。","gold");
- }
- /* 第四章長坂坡防守戰：分三波施壓 */
- if(idx===3){
+ /* 各章節分波推進配置 */
+ var waveMap={
+  2:{2:["xiahoudun","yujin","lidian","chengyu","cj1","cj5","cj6"]},
+  3:{2:["xuchu","cb4","cb5"],3:["zhanghe","xunyou","cb6"]},
+  4:{2:["zhangliao","xuhuang","cbw4","cbw5"],3:["caocao","cbw6"]},
+  5:{2:["chenjiao","nj2","nj3","nj4"],3:["caoren","manchong","nj7"]},
+  6:{2:["yanyan_f","yz3","yz4","yz7"],3:["zhangren"]},
+  7:{2:["zhanghe","guohuai","dj5","dj7"],3:["xiahouyuan","duxi"]},
+  8:{2:["xuhuang","hz5","hz6"],3:["caocao","simayi","hz7"]},
+  9:{2:["luxun","zhuran","wu6","wu7"],3:["lvmeng"]},
+  10:{2:["zhuran","handang","yl6"],3:["luxun"]},
+  11:{2:["zhurong","duosi","nm6","nm7"],3:["menghuo","nm3"]},
+  12:{2:["guohuai","jt6","jt7"],3:["zhanghe","simayi"]},
+  13:{2:["caozhen","zhanghe","cc2","cc3"],3:["haozhao","cc6","cc7"]},
+  14:{2:["simashi","simazhao","wz6"],3:["simayi","wz7"]},
+  15:{2:["chentai","dengai","tx6","tx7"],3:["wangjing","tx8"]},
+  16:{2:["tianxu","jg5","jg6"],3:["zhonghui","weiguan","jg7"]},
+  17:{2:["shizuan","tianxu","cd5","cd6"],3:["dengai","cd7"]},
+  18:{2:["shizuan","yp5","yp6"],3:["dengai","yp7"]},
+  19:{2:["chentai","dengai","ly5"],3:["simazhao","simashi","zhonghui","jiachong","ly6"]}
+ };
+ if(waveMap[idx]){
+  var wm=waveMap[idx];
   G.units.forEach(function(u){
    if(u.side!=="enemy")return;
-   if(["xuchu","cb4","cb5"].indexOf(u.id)>=0)u.holdUntil=2;
-   else if(["zhanghe","xunyou","cb6"].indexOf(u.id)>=0)u.holdUntil=3;
+   Object.keys(wm).forEach(function(turnStr){
+    if(wm[turnStr].indexOf(u.id)>=0)u.holdUntil=+turnStr;
+   });
   });
+ }
+ var stCur=STAGES[idx];
+ if(idx===2)log("曹軍先鋒逼近，主力第 2 回合起投入。善用森林火計，但勿孤軍深入。","gold");
+ else if(idx===3){
   log("防守任務：堅守西南「渡口營寨」撐過 8 回合（或擊敗張郃）。切勿讓敵軍踏入營寨！","gold");
   log("曹軍先鋒（虎豹騎／文聘／曹洪）已逼近南北雙橋，許褚第 2 回合、張郃主力第 3 回合壓境。");
+ }else if(stCur&&idx>=4){
+  if(stCur.objType==="defend")log("防守任務：堅守「"+stCur.defendTile.name+"」撐過 "+stCur.defendTurns+" 回合（或擊敗"+stCur.enemy[0].name+"）。切勿讓敵軍踏入！","gold");
+  else if(stCur.objType==="capture")log("攻城任務：派任一我軍踏入「"+stCur.captureTile.name+"」即勝（或擊敗"+stCur.enemy[0].name+"）！","gold");
+  else if(stCur.objType==="escape")log("突圍任務：在 "+stCur.turnLimit+" 回合內護送主將抵達「"+stCur.escapeTile.name+"」（或擊敗"+stCur.enemy[0].name+"）！","gold");
+  else if(stCur.objType==="rescue")log("救援任務：務必保護 "+((stCur.player.filter(function(x){return x.id===stCur.vipId})[0]||{}).name||"目標")+" 不敗退！"+(stCur.defendTurns?"並堅守"+stCur.defendTile.name+" "+stCur.defendTurns+" 回合。":""),"gold");
+  else if(stCur.objType==="control")log("大決戰任務：同時占領洛陽三大據點（北邙營寨／洛陽正門／南郊糧倉）即勝（或擊敗司馬昭）！","gold");
+  else if(stCur.turnLimit)log("限時斬首：在 "+stCur.turnLimit+" 回合內擊敗"+stCur.enemy[0].name+"！","gold");
  }
  requestAnimationFrame(function(){
   fitCam();
-  var lb=G.units.filter(function(u){return u.id==="liubei"})[0];
+  var lb=leaderUnit();
   if(lb)focusCamera(lb);
  });
  var iv=setInterval(function(){
@@ -8211,9 +9008,27 @@ startStage=function(idx,deployIds){
  renderSide();
 };
 function showStageTip(idx){
- var tips={1:"<b>虎牢關要點</b><br>城門是唯一通道：槍兵守橋拒騎、弓弩在後排輸出。呂布相鄰時可單挑，但落敗士氣大跌。",
+ var tips={
+  1:"<b>虎牢關要點</b><br>城門是唯一通道：槍兵守橋拒騎、弓弩在後排輸出。呂布相鄰時可單挑，但落敗士氣大跌。",
   2:"<b>博望坡要點</b><br>諸葛亮火計在森林傷害大增；敵軍主力第 2 回合投入。移動格黃／橘／紅＝危險程度，先看再走。",
-  3:"<b>長坂坡要點（防守戰）</b><br>守住金色標記的<b>渡口營寨</b>撐過 8 回合即勝（敵軍踏入營寨即敗北；擊敗張郃亦可提前破敵）。利用當陽橋與北溪橋卡位拒敵，第 3 回合張飛在陣將觸發「當陽橋一喝」震懾曹軍！"};
+  3:"<b>長坂坡要點（防守戰）</b><br>守住金色標記的<b>渡口營寨</b>撐過 8 回合即勝（敵軍踏入營寨即敗北；擊敗張郃亦可提前破敵）。第 3 回合張飛在陣將觸發「當陽橋一喝」！",
+  4:"<b>赤壁之戰要點（火攻水戰）</b><br>第 2 回合<b>黃蓋詐降火攻</b>將點燃曹軍連船並永久提升火計威力！諸葛亮與周瑜在橋頭集火，一舉擊敗曹操。",
+  5:"<b>南郡爭奪戰要點（攻城占領）</b><br>派任一我軍踏入青色標記的<b>南郡城門</b>立即獲勝（或擊敗曹仁）。黃忠在後排壓制城頭弩手，關羽魏延突破中橋。",
+  6:"<b>入蜀之戰要點（山地行軍）</b><br>山地對騎兵阻隔甚大，請善用步兵、山地兵與軍師推進。第 2 回合<b>龐統識破落鳳坡伏兵</b>將削弱張任與伏軍！",
+  7:"<b>定軍山要點（限時斬首）</b><br>10 回合內擊敗夏侯淵即勝！第 2 回合<b>法正舉紅旗</b>激勵全軍武力+10，讓黃忠、馬超順勢突擊中軍。",
+  8:"<b>漢中之戰要點（防守反擊）</b><br>守住金色<b>漢水大營</b> 7 回合即勝（或反殺曹操）。第 3 回合<b>趙雲空營計</b>將震懾曹軍前鋒，正是反擊曹彰良機！",
+  9:"<b>荊州之戰要點（救援戰）</b><br><b>關羽</b>受困東側麥城，若關羽敗退即敗北！讓關羽藉城池防禦與回復固守，西側援軍火速破橋擊敗呂蒙。",
+  10:"<b>夷陵之戰要點（火海突圍）</b><br>10 回合內讓<b>劉備</b>踏入西側綠色<b>白帝城隘口</b>即勝（或擊敗陸遜）。傅彤舉盾斷後，趙雲開路西撤！",
+  11:"<b>南中平定戰要點（火破藤甲）</b><br>本章起由<b>諸葛亮</b>統帥！兀突骨與藤甲兵統率極高但極懼火計（×1.45）。第 3 回合觸發「火燒藤甲計」破敵！",
+  12:"<b>街亭之戰要點（斷後防守）</b><br>守住金色<b>街亭水道營</b> 8 回合即勝（或擊敗張郃）。第 3 回合<b>王平疑兵擂鼓</b>削弱魏軍先鋒，保住馬謖可獲額外獎勵。",
+  13:"<b>陳倉之戰要點（攻城器械）</b><br>善用<b>蜀軍霹靂車與衝車營</b>（對城內與城門敵軍 +35% 傷害、高地射程 +1）轟開防線，占領青色<b>陳倉城門</b>即勝！",
+  14:"<b>五丈原之戰要點（最終生存）</b><br>守住<b>五丈原中軍帳</b> 9 回合（或擊敗司馬懿）。第 3 回合啟「七星燈・八陣圖」全軍回復加防，第 6 回合「死諸葛走生仲達」震懾魏軍！",
+  15:"<b>姜維北伐要點（洮西野戰）</b><br>本章起由<b>姜維</b>統帥！開闊原野善用騎兵道路衝鋒與夾擊。第 3 回合<b>夏侯霸鐵騎衝陣</b>提升全軍武力！",
+  16:"<b>劍閣之戰要點（天險防守）</b><br>據三道關門死守金色<b>劍閣關樓</b> 9 回合（或擊敗鍾會）。第 3 回合觸發「劍閣滾木礌石」重創並緩速攻關魏軍！",
+  17:"<b>成都保衛戰要點（護衛＋防守）</b><br>確保<b>諸葛瞻</b>存活並守住<b>成都宮城</b> 8 回合（或擊敗鄧艾）。第 3 回合「成都軍民同心」大幅強化諸葛瞻與我軍防線！",
+  18:"<b>陰平偷渡要點（山地突襲）</b><br>10 回合內在摩天嶺截殺<b>鄧艾</b>！善用無當飛軍與山地兵翻越山地（移動只耗 1），第 3 回合搶佔陰平高地削弱鄧艾奇兵。",
+  19:"<b>最終章：天下歸一（多據點控制）</b><br>同時占領<b>北邙營寨、洛陽正門、南郊糧倉</b>三大據點即勝（敵軍踏入會奪回；亦可直接擊敗司馬昭）！第 3 回合漢室總攻全軍強化！"
+ };
  var card=$("tutorialCard");if(!card||!tips[idx])return;
  card.innerHTML=tips[idx]+'<br><button id="tutSkip">知道了</button>';
  card.style.display="block";
@@ -8224,57 +9039,245 @@ endPlayerTurn=async function(){
  await _endPlayerTurn4();
  if(G.phase==="player"){
   takeTurnSnapshot();
-  var lb=G.units.filter(function(u){return u.id==="liubei"&&u.hp>0})[0];
-  if(lb)focusCamera(lb);
+  var lb=leaderUnit();
+  if(lb&&lb.hp>0)focusCamera(lb);
   stageTurnEvent();
  }
 };
 function stageTurnEvent(){
- var key=G.stage+"-"+G.turn;
- if(G.stageEventFired[key])return;
+ var evKey=G.stage+"-"+G.turn;
+ if(G.stageEventFired[evKey])return;
+ function buffAllPlayers(atk,def,heal,mp){
+  G.units.forEach(function(u){
+   if(u.side!=="player"||u.hp<=0)return;
+   if(atk){u.buffAtk=Math.max(u.buffAtk||0,atk);u.buffTurns=Math.max(u.buffTurns||0,3);floatNum(u,"武+"+atk,"heal")}
+   if(def){u.buffDef=Math.max(u.buffDef||0,def);u.defBuffTurns=Math.max(u.defBuffTurns||0,3);floatNum(u,"統+"+def,"heal")}
+   if(heal&&u.hp<u.maxhp){var h=Math.min(heal,u.maxhp-u.hp);u.hp+=h;floatNum(u,"+"+h,"heal")}
+   if(mp){u.mp=Math.min(u.maxmp,u.mp+mp)}
+  });
+  renderUnits();renderSide();
+ }
+ function debuffEnemies(pred,defDrop,dmg,burn,slow){
+  var hit=[];
+  G.units.forEach(function(e){
+   if(e.side!=="enemy"||e.hp<=0||!pred(e))return;
+   if(defDrop){e.debuffDef=Math.max(e.debuffDef||0,defDrop);e.debuffTurns=Math.max(e.debuffTurns||0,2);floatNum(e,"統-"+defDrop,"crit")}
+   if(dmg&&e.hp>1){var d=Math.min(e.hp-1,dmg);e.hp-=d;fxAt(e,"fire");floatNum(e,"-"+d,"crit")}
+   if(burn){e.burn=Math.max(e.burn||0,burn);floatNum(e,"燃燒！","crit")}
+   if(slow){e.slow=Math.max(e.slow||0,slow);floatNum(e,"緩速","crit")}
+   hit.push(e.name);
+  });
+  renderUnits();renderSide();
+  return hit;
+ }
  if(G.stage===1&&G.turn===3){
-  G.stageEventFired[key]=1;
+  G.stageEventFired[evKey]=1;
   log("呂布在關前叫陣！相鄰名將可單挑，勝者士氣大振。","gold");
   banner("呂布叫陣","單挑或合圍，慎選",900);
  }else if(G.stage===2&&G.turn===2){
-  G.stageEventFired[key]=1;G.fireBoost=true;
+  G.stageEventFired[evKey]=1;G.fireBoost=true;
   log("東南風起！本章火計威力提升，森林中的敵軍更易著火。","gold");
   banner("東南風起","火計威力提升",900);
  }else if(G.stage===0&&G.turn===2){
-  G.stageEventFired[key]=1;
+  G.stageEventFired[evKey]=1;
   log("南北兩橋皆可渡河：北橋近程遠志，南橋繞敵軍側翼。","gold");
  }else if(G.stage===3&&G.turn===2){
-  G.stageEventFired[key]=1;
+  G.stageEventFired[evKey]=1;
   log("曹軍虎豹騎逼近雙橋，許褚與高地強弩已投入戰場！務必守緊渡口營寨。","gold");
   banner("虎癡出陣","許褚與強弩隊壓進",850);
  }else if(G.stage===3&&G.turn===3){
-  G.stageEventFired[key]=1;
+  G.stageEventFired[evKey]=1;
   var zf=G.units.filter(function(u){return u.id==="zhangfei"&&u.hp>0})[0];
   if(zf){
-   var shaken=[];
-   G.units.forEach(function(e){
-    if(e.side==="enemy"&&e.hp>0&&(dist(zf,e)<=4||e.x<=11)){
-     e.debuffDef=Math.max(e.debuffDef||0,9);e.debuffTurns=Math.max(e.debuffTurns||0,2);
-     floatNum(e,"震懾 統-9","crit");shaken.push(e.name);
-    }
-   });
+   var shaken=debuffEnemies(function(e){return dist(zf,e)<=4||e.x<=11},9,0,0,0);
    SFX.drum();
-   log("<b>張飛</b>據當陽橋怒喝：「燕人張翼德在此！」震懾 "+
-    (shaken.length?shaken.join("、"):"曹軍")+"（統率 -9，2 回合）！","gold");
+   log("<b>張飛</b>據當陽橋怒喝：「燕人張翼德在此！」震懾 "+(shaken.length?shaken.join("、"):"曹軍")+"（統率 -9，2 回合）！","gold");
    banner("當陽橋一喝","張飛怒吼震懾曹軍，張郃主力壓境",1100);
-   renderUnits();renderSide();
   }else{
    log("張郃率曹軍主力與荀攸全面壓境！堅守渡口營寨，撐過第 8 回合即勝。","gold");
    banner("曹軍總攻","張郃親率主力壓境",950);
   }
  }else if(G.stage===3&&G.turn===5){
-  G.stageEventFired[key]=1;
+  G.stageEventFired[evKey]=1;
   log("百姓已渡江過半！再堅守 4 回合即可脫險，諸將務必死守渡口營寨！","gold");
   banner("渡江過半","再堅守 4 回合即可脫險",900);
  }else if(G.stage===3&&G.turn===8){
-  G.stageEventFired[key]=1;
+  G.stageEventFired[evKey]=1;
   log("最後一回合！擋住本回合曹軍攻勢並守住渡口營寨，百姓便可全數脫險！","gold");
   banner("最後一回合","死守渡口營寨，勝利在望",950);
+ }else if(G.stage===4&&G.turn===2){
+  G.stageEventFired[evKey]=1;G.fireBoost=true;
+  var burned=debuffEnemies(function(e){return e.x<=12},8,28,2,0);
+  SFX.fire();
+  log("<b>黃蓋詐降火攻</b>！火船直撞曹軍連舟，東南風助烈焰，燒傷 "+(burned.length?burned.join("、"):"曹軍前鋒")+"，本章火計威力大增！","gold");
+  banner("黃蓋詐降火攻","赤壁火起！曹軍連船陷入火海",1100);
+ }else if(G.stage===4&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  buffAllPlayers(8,0,0,6);SFX.drum();
+  log("曹操親率中軍突圍，周瑜與諸葛亮下令聯軍趁火勢全線總攻（全軍武力 +8）！","gold");
+  banner("孫劉總攻","趁赤壁烈火直取曹操",950);
+ }else if(G.stage===5&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("曹仁在南郡城頭下令強弩齊射，陳矯與南北槍衛投入防線！","gold");
+  banner("南郡固守","曹仁調動城防弩營",850);
+ }else if(G.stage===5&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  buffAllPlayers(8,6,0,6);SFX.drum();
+  log("<b>諸葛亮破城奇策</b>：全軍士氣大振（武力 +8、統率 +6），直取南郡城門！","gold");
+  banner("總攻南郡門","奪下城門即可破城",950);
+ }else if(G.stage===6&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  var pt=G.units.filter(function(u){return u.id==="pangtong"&&u.hp>0})[0];
+  if(pt){
+   debuffEnemies(function(e){return e.x<=12},9,0,0,0);
+   buffAllPlayers(6,6,0,8);SFX.drum();
+   log("<b>龐統識破落鳳坡伏兵</b>！鳳雛提前點破張任埋伏，伏軍陣腳大亂（統率 -9），我軍軍心大振！","gold");
+   banner("鳳雛破伏","龐統識破落鳳坡埋伏！",1100);
+  }else{
+   log("落鳳坡兩側山谷伏兵盡出，張任親率益州精銳逼近！","gold");
+   banner("落鳳坡伏擊","張任伏兵全面現身",900);
+  }
+ }else if(G.stage===6&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  log("張任親自下山督戰，集中火力擊敗張任即可打通入蜀門戶！","gold");
+  banner("張任親征","擊破張任即可入蜀",850);
+ }else if(G.stage===7&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  var fz=G.units.filter(function(u){return u.id==="fazheng"&&u.hp>0})[0];
+  buffAllPlayers(fz?10:6,0,0,8);SFX.drum();
+  log("<b>法正高舉紅旗</b>！看準夏侯淵修補鹿角之際，全軍順山而下總攻（武力 +"+(fz?10:6)+"）！","gold");
+  banner("法正舉紅旗","順山衝鋒！斬首夏侯淵",1050);
+ }else if(G.stage===7&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  debuffEnemies(function(e){return e.id==="xiahouyuan"},8,0,0,0);
+  log("夏侯淵匆忙迎戰破綻畢露（統率 -8），黃忠與馬超速行斬首！","gold");
+  banner("斬將良機","夏侯淵陣腳大亂",900);
+ }else if(G.stage===8&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("曹彰與徐晃分路猛攻漢水三橋，務必守住漢水大營！","gold");
+  banner("黃鬚兒壓境","曹彰、徐晃全力攻橋",850);
+ }else if(G.stage===8&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  var zy=G.units.filter(function(u){return u.id==="zhaoyun"&&u.hp>0})[0];
+  debuffEnemies(function(e){return e.x<=12},8,0,0,1);
+  if(zy)buffAllPlayers(8,8,25,6);
+  SFX.drum();
+  log("<b>趙雲漢水空營計</b>！偃旗息鼓大開營門，曹軍疑有伏兵陣腳大亂（統率 -8、緩速），正是防守反擊良機！","gold");
+  banner("漢水空營計","趙雲震懾曹軍，反擊時機到！",1100);
+ }else if(G.stage===9&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("陸遜與朱然合圍麥城！西側援軍務必加速渡橋，切勿讓關羽孤立無援！","gold");
+  banner("吳軍合圍","陸遜、朱然逼近麥城",850);
+ }else if(G.stage===9&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  var gy=G.units.filter(function(u){return u.id==="guanyu"&&u.hp>0})[0];
+  if(gy){
+   var gh=Math.min(70,gy.maxhp-gy.hp);gy.hp+=gh;gy.buffAtk=10;gy.buffTurns=3;gy.buffDef=10;gy.defBuffTurns=3;
+   floatNum(gy,"援軍激勵 +"+gh,"heal");
+  }
+  buffAllPlayers(6,0,0,6);SFX.heal();
+  log("<b>麥城援軍激勵</b>！關羽見大哥援軍殺到，士氣大振、重整兵力並武統大增！","gold");
+  banner("援軍殺到","關羽士氣大振，前後夾擊呂蒙！",1050);
+ }else if(G.stage===10&&G.turn===2){
+  G.stageEventFired[evKey]=1;G.fireBoost=true;
+  SFX.fire();
+  log("<b>火燒連營</b>！夷陵東林火勢漫天，吳軍騎兵自南北攔截！劉備務必全速向西撤往白帝城隘口！","gold");
+  banner("火燒連營","烈焰追逼，全力向西突圍！",1000);
+ }else if(G.stage===10&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  buffAllPlayers(8,8,35,8);SFX.drum();
+  log("<b>趙雲白帝接應</b>！子龍奮勇開道，我軍重整陣勢（兵力 +35、武統 +8），護送劉備衝破渡橋！","gold");
+  banner("子龍開道","護送主公直奔白帝城隘口",1000);
+ }else if(G.stage===11&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("祝融夫人與朵思大王自密林設伏出擊！切忌讓步騎陷入毒沼。","gold");
+  banner("南中伏兵","祝融、朵思大王現身",850);
+ }else if(G.stage===11&&G.turn===3){
+  G.stageEventFired[evKey]=1;G.fireBoost=true;
+  var hitR=debuffEnemies(function(e){return ["wutugu","nm1","nm2","menghuo"].indexOf(e.id)>=0||e.x<=12},10,36,2,0);
+  SFX.fire();
+  log("<b>諸葛亮火燒藤甲計</b>！盤蛇谷引火焚燒藤甲軍（"+(hitR.length?hitR.join("、"):"南蠻前鋒")+"燃燒並統率 -10），本章火計威力大增！","gold");
+  banner("火燒藤甲計","藤甲遇火必破！全軍合擊孟獲",1100);
+ }else if(G.stage===12&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("馬謖失守南山，張郃大軍順道壓迫街亭水道營！死守三橋與營寨！","gold");
+  banner("街亭告急","張郃全軍壓向水道營",900);
+ }else if(G.stage===12&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  var wp=G.units.filter(function(u){return u.id==="wangping"&&u.hp>0})[0];
+  debuffEnemies(function(e){return e.x<=12},9,0,0,1);
+  buffAllPlayers(0,8,20,6);SFX.drum();
+  log("<b>"+(wp?"王平疑兵擂鼓":"街亭疑兵之計")+"</b>！谷中鼓聲震天，張郃疑有大軍埋伏（敵軍統率 -9、緩速），我軍乘機固守！","gold");
+  banner("王平疑兵計","鼓聲震谷，阻滯魏軍攻勢",1050);
+ }else if(G.stage===13&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("郝昭命陳倉城頭火箭齊射！曹真、張郃亦自南北夾擊，速用霹靂車破城防！","gold");
+  banner("陳倉火箭","郝昭固守城垣，兩翼援軍壓進",900);
+ }else if(G.stage===13&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  buffAllPlayers(10,6,0,10);SFX.drum();
+  log("<b>木牛雲梯總攻</b>！諸葛亮調動攻城器械全力轟擊（全軍武力 +10、策略 +10），奪取陳倉城門！","gold");
+  banner("攻城總攻","霹靂車破防，奪取陳倉城門",1000);
+ }else if(G.stage===14&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("司馬師、司馬昭率虎豹精騎渡渭水試探！穩守五丈原防線！","gold");
+  banner("司馬進逼","魏軍雙翼渡河攻營",850);
+ }else if(G.stage===14&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  buffAllPlayers(6,12,45,10);SFX.heal();
+  log("<b>七星燈・八陣圖啟</b>！諸葛亮強撐病體調度八陣，全軍兵力 +45、統率 +12、策略 +10！","gold");
+  banner("八陣圖啟","七星護陣，全軍回復加防",1100);
+ }else if(G.stage===14&&G.turn===6){
+  G.stageEventFired[evKey]=1;
+  debuffEnemies(function(){return true},10,0,0,1);SFX.drum();
+  log("<b>死諸葛走生仲達</b>！羽扇綸巾車出中軍，司馬懿大驚收兵疑退（全體魏軍統率 -10、緩速）！","gold");
+  banner("死諸葛走生仲達","司馬懿大驚，全體魏軍動搖！",1100);
+ }else if(G.stage===15&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("陳泰與鄧艾自南北兩翼包抄而來，務必先挫王經中軍銳氣！","gold");
+  banner("兩翼包抄","陳泰、鄧艾投入戰場",850);
+ }else if(G.stage===15&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  buffAllPlayers(10,6,20,8);SFX.drum();
+  log("<b>夏侯霸洮西鐵騎衝陣</b>！熟知魏軍陣型的夏侯霸領軍突擊，全軍武力 +10、統率 +6！","gold");
+  banner("洮西衝陣","夏侯霸率鐵騎貫穿魏軍",1000);
+ }else if(G.stage===16&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("鍾會大軍分三路猛攻劍閣關門，務必堵死關口！","gold");
+  banner("鍾會強攻","十萬魏軍分撲劍閣三關",850);
+ }else if(G.stage===16&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  var hitJ=debuffEnemies(function(e){return e.x<=11},8,42,0,2);SFX.fire();
+  log("<b>劍閣滾木礌石</b>！關上巨石傾瀉，重創並緩速 "+(hitJ.length?hitJ.join("、"):"攻關魏軍")+"（傷害 42、緩速 2 回合）！","gold");
+  banner("劍閣滾木礌石","天險重創攻關魏軍！",1100);
+ }else if(G.stage===17&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("鄧忠與師纂直撲成都三門，務必護住諸葛瞻與成都宮城！","gold");
+  banner("成都告急","鄧艾精銳猛攻城門",850);
+ }else if(G.stage===17&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  buffAllPlayers(8,12,45,8);SFX.heal();
+  log("<b>成都軍民同心</b>！蜀都百姓送糧助戰，諸葛瞻與全軍兵力 +45、統率 +12、武力 +8！","gold");
+  banner("軍民同心","護衛諸葛瞻，誓守成都！",1050);
+ }else if(G.stage===18&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("鄧艾偷渡奇兵翻越摩天嶺現身！限時 10 回合內截殺鄧艾！","gold");
+  banner("陰平奇兵","鄧艾裹氈翻嶺突襲",850);
+ }else if(G.stage===18&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  debuffEnemies(function(e){return e.x<=13},9,0,0,1);
+  buffAllPlayers(8,6,0,8);SFX.drum();
+  log("<b>無當飛軍搶佔陰平高地</b>！山地奇兵居高壓制，鄧艾軍勢受阻（統率 -9、緩速）！","gold");
+  banner("搶佔摩天嶺","山地壓制，截斷鄧艾退路",1050);
+ }else if(G.stage===19&&G.turn===2){
+  G.stageEventFired[evKey]=1;
+  log("陳泰與鄧艾分守北邙、南郊兩大據點！分路推進或集中擊破司馬昭！","gold");
+  banner("洛陽合圍","魏軍重兵死守三大據點",900);
+ }else if(G.stage===19&&G.turn===3){
+  G.stageEventFired[evKey]=1;
+  buffAllPlayers(10,10,40,12);SFX.drum();
+  log("<b>興復漢室・三路總攻</b>！漢旗遍野、三軍雷動，全軍兵力 +40、武力 +10、統率 +10、策略 +12！","gold");
+  banner("天下歸一總攻","興復漢室，就在今日！",1150);
  }
 }
 var _skillDamage4=skillDamage;
@@ -8377,7 +9380,7 @@ function makeCustMenu(id,label,options,getVal,setVal){
  syncSettingUI();
 })();
 
-/* ================= 標題：版本號 / 戰役地圖 / 推薦等級 / 移除開發報告 ================= */
+/* ================= 標題：版本號 / 戰役地圖（20關分篇）/ 推薦等級 / 移除開發報告 ================= */
 (function initTitle4(){
  var db=$("devReportBtn");if(db)db.remove();
  var sub=document.querySelector("#title .sub");
@@ -8386,37 +9389,64 @@ function makeCustMenu(id,label,options,getVal,setVal){
   sub.appendChild(v);
  }
  var pick=$("stagePick");
+ var curAct="all";
+ var ACTS=[
+  {id:"all",label:"全部 20 關",from:0,to:19},
+  {id:"act1",label:"第一篇 1–5（起兵赤壁）",from:0,to:4},
+  {id:"act2",label:"第二篇 6–10（荊益定鼎）",from:5,to:9},
+  {id:"act3",label:"第三篇 11–15（託孤北伐）",from:10,to:14},
+  {id:"act4",label:"第四篇 16–20（劍閣歸一）",from:15,to:19}
+ ];
+ function missionBadge(st){
+  if(st.objType==="defend")return '<span class="mTag defend">防守 '+st.defendTurns+' 回合</span>';
+  if(st.objType==="capture")return '<span class="mTag capture">攻城占領</span>';
+  if(st.objType==="escape")return '<span class="mTag escape">突圍撤離</span>';
+  if(st.objType==="rescue")return '<span class="mTag rescue">救援護衛</span>';
+  if(st.objType==="control")return '<span class="mTag control">多據點控制</span>';
+  if(st.turnLimit)return '<span class="mTag limit">限時 '+st.turnLimit+' 回合</span>';
+  return '<span class="mTag">決戰斬將</span>';
+ }
  if(pick&&!$("campaignMap")){
   var map=document.createElement("div");map.id="campaignMap";
   map.setAttribute("aria-label","戰役地圖");
   STAGES.forEach(function(st,i){
-   if(i>0){
-    var link=document.createElement("div");
-    link.className="link";link.textContent="➜";map.appendChild(link);
-   }
-   var node=document.createElement("div");
-   node.className="node";node.dataset.stage=i;
-   node.innerHTML="<b>"+st.loc+"</b><small>推薦 Lv"+REC_LV[i]+
-    " · "+st.obj+"</small>";
+   var node=document.createElement("button");
+   node.type="button";node.className="node";node.dataset.stage=i;
+   node.onclick=function(){SFX.select();openTown(i)};
    map.appendChild(node);
   });
   pick.parentNode.insertBefore(map,pick);
  }
+ if(pick&&!$("actTabs")){
+  var tabs=document.createElement("div");tabs.id="actTabs";
+  ACTS.forEach(function(a){
+   var b=document.createElement("button");
+   b.type="button";b.dataset.act=a.id;b.textContent=a.label;
+   b.onclick=function(){curAct=a.id;SFX.select();refreshTitle()};
+   tabs.appendChild(b);
+  });
+  pick.parentNode.insertBefore(tabs,pick);
+ }
  function refreshTitle(){
+  var act=ACTS.filter(function(a){return a.id===curAct})[0]||ACTS[0];
+  document.querySelectorAll("#actTabs button").forEach(function(b){
+   b.classList.toggle("on",b.dataset.act===act.id);
+  });
   document.querySelectorAll("#campaignMap .node").forEach(function(n){
-   var i=+n.dataset.stage;
+   var i=+n.dataset.stage,st=STAGES[i];if(!st)return;
    n.classList.toggle("cleared",!!G.cleared[i]);
-   var st=STAGES[i];
-   n.innerHTML="<b>"+(G.cleared[i]?"✓ ":"")+st.loc+"</b><small>推薦 Lv"+
-    REC_LV[i]+" · "+st.obj+"</small>";
+   n.innerHTML="<b>"+(G.cleared[i]?"✓ ":"")+(i+1)+". "+st.loc+"</b><small>Lv"+
+    (REC_LV[i]||1)+" · "+st.short+"</small>";
   });
   if(pick)Array.prototype.forEach.call(pick.children,function(b,i){
    var st=STAGES[i];if(!st)return;
-   b.innerHTML="<b>"+st.name+"</b><span>推薦等級 Lv"+REC_LV[i]+
-    " · 勝利："+st.obj+"<br>"+EXTRA_OBJ[i].text+
-    "<br>等級與兵力跨章連貫成長，可自由選章。</span>";
+   b.style.display=(i>=act.from&&i<=act.to)?"":"none";
+   b.innerHTML="<b>"+(G.cleared[i]?"✓ ":"")+st.name+missionBadge(st)+"</b><span>推薦 Lv"+
+    (REC_LV[i]||1)+" · 勝利："+st.obj+
+    (EXTRA_OBJ[i]?"<br>"+EXTRA_OBJ[i].text:"")+"</span>";
   });
  }
+ window._refreshTitle4=refreshTitle;
  refreshTitle();
  var _showTitle4=showTitle;
  showTitle=function(){_showTitle4();refreshTitle()};
@@ -8452,10 +9482,15 @@ drawMap=function(){
  _drawMap4();
  var cv=$("mapCanvas");if(!cv||!G.units.length)return;
  var c=cv.getContext("2d"),S=TM.S;
- /* 章節色調：第一章晨光、第二章正午、第三章黃昏火光、第四章江霧暮色 */
- var tint=["rgba(255,238,190,.05)","rgba(210,230,255,.04)",
-  "rgba(255,150,70,.09)","rgba(105,150,210,.08)"][G.stage]||"rgba(0,0,0,0)";
- c.fillStyle=tint;c.fillRect(0,0,W*S,H*S);
+ /* 章節色調（20關氛圍） */
+ var tints=[
+  "rgba(255,238,190,.05)","rgba(210,230,255,.04)","rgba(255,150,70,.09)","rgba(105,150,210,.08)",
+  "rgba(255,110,45,.12)","rgba(170,195,235,.06)","rgba(120,165,115,.08)","rgba(245,190,115,.08)",
+  "rgba(105,145,205,.07)","rgba(195,120,95,.08)","rgba(255,95,40,.14)","rgba(95,155,110,.10)",
+  "rgba(130,155,195,.09)","rgba(175,165,145,.07)","rgba(165,140,110,.11)","rgba(225,215,175,.05)",
+  "rgba(115,140,175,.09)","rgba(165,145,195,.07)","rgba(120,145,180,.10)","rgba(255,205,110,.10)"
+ ];
+ c.fillStyle=tints[G.stage]||"rgba(0,0,0,0)";c.fillRect(0,0,W*S,H*S);
  /* 森林/山脈群聚陰影：連續地形合成一片，不逐格切 */
  for(var y=0;y<H;y++)for(var x=0;x<W;x++){
   var t=tileAt(x,y);
@@ -8478,23 +9513,36 @@ drawMap=function(){
    else c.fillRect(nx*S+S/2-15,ny*S+(d[1]>0?0:S-14),30,14);
   });
  }
- /* 防守據點標記（第四章等防守任務） */
- var stCur=STAGES[G.stage];
- if(stCur&&stCur.objType==="defend"&&stCur.defendTile){
-  var dt=stCur.defendTile,dx=dt.x*S,dy=dt.y*S;
+ /* 任務據點標記（防守／占領／突圍／多據點） */
+ function drawTileBadge(tx,ty,fill,stroke,label,txtCol){
+  var dx=tx*S,dy=ty*S;
   c.save();
-  c.fillStyle="rgba(255,217,77,.18)";
-  c.fillRect(dx+2,dy+2,S-4,S-4);
-  c.strokeStyle="#ffd94d";c.lineWidth=3;
-  c.strokeRect(dx+3,dy+3,S-6,S-6);
-  c.fillStyle="rgba(16,28,46,.88)";
-  c.fillRect(dx+4,dy+4,20,18);
-  c.strokeStyle="#ffd94d";c.lineWidth=1.4;
-  c.strokeRect(dx+4,dy+4,20,18);
-  c.fillStyle="#ffe88a";c.font="bold 13px 'Noto Serif TC',serif";
+  c.fillStyle=fill;c.fillRect(dx+2,dy+2,S-4,S-4);
+  c.strokeStyle=stroke;c.lineWidth=3;c.strokeRect(dx+3,dy+3,S-6,S-6);
+  c.fillStyle="rgba(14,24,42,.9)";c.fillRect(dx+4,dy+4,22,19);
+  c.strokeStyle=stroke;c.lineWidth=1.4;c.strokeRect(dx+4,dy+4,22,19);
+  c.fillStyle=txtCol;c.font="bold 13px 'Noto Serif TC',serif";
   c.textAlign="center";c.textBaseline="middle";
-  c.fillText("守",dx+14,dy+13.5);
+  c.fillText(label,dx+15,dy+14);
   c.restore();
+ }
+ var stCur=STAGES[G.stage];
+ if(stCur&&stCur.defendTile){
+  drawTileBadge(stCur.defendTile.x,stCur.defendTile.y,"rgba(255,217,77,.18)","#ffd94d","守","#ffe88a");
+ }
+ if(stCur&&stCur.captureTile){
+  drawTileBadge(stCur.captureTile.x,stCur.captureTile.y,"rgba(86,210,240,.20)","#56e0ff","占","#c8f8ff");
+ }
+ if(stCur&&stCur.escapeTile){
+  drawTileBadge(stCur.escapeTile.x,stCur.escapeTile.y,"rgba(88,225,154,.22)","#58f0a8","撤","#d4ffea");
+ }
+ if(stCur&&stCur.controlTiles){
+  stCur.controlTiles.forEach(function(ct){
+   var own=G.capturedTiles&&G.capturedTiles[key(ct.x,ct.y)];
+   drawTileBadge(ct.x,ct.y,
+    own?"rgba(255,217,77,.24)":"rgba(232,88,68,.20)",
+    own?"#ffd94d":"#ff7860",own?"漢":"據",own?"#fff0a8":"#ffd2c8");
+  });
  }
  /* 戰場邊緣暗角，與延伸背景融合 */
  var vg=c.createRadialGradient(W*S/2,H*S/2,H*S*.42,
@@ -8507,6 +9555,7 @@ drawMap=function(){
 /* ================= 劇情場景：每章場景圖 + 實際參戰武將 ================= */
 function rebuildHallChars(foe){
  var hall=$("hallChars");if(!hall)return;
+ var lid=leaderIdOf(G.stage);
  var cast=G.units.filter(function(u){
   return u.hp>0&&NAMED[u.id]&&
    (foe?u.side==="enemy":u.side==="player")}).slice(0,5);
@@ -8519,7 +9568,7 @@ function rebuildHallChars(foe){
   var n=cast.length;
   d.style.left=(50+(i-(n-1)/2)*17)+"%";
   d.style.top=(52+Math.abs(i-(n-1)/2)*3)+"%";
-  d.style.width=(u.boss||u.id==="liubei"?15:13)+"%";
+  d.style.width=(u.boss||u.id===lid?15:13)+"%";
   d.style.transform="translateX(-50%)";
   d.innerHTML='<img alt="" src="'+spriteURL(u)+'">';
   hall.appendChild(d);
@@ -8532,8 +9581,7 @@ nextDlg=function(){
  var scene=$("prologueScene");
  if($("dlg").style.display==="flex"){
   var who=$("dlgWho").textContent;
-  var foe=["程遠志","鄧茂","呂布","華雄","李傕","郭汜","李儒",
-   "夏侯惇","于禁","李典","程昱","張郃","許褚","曹洪","文聘","荀攸"].indexOf(who)>=0;
+  var foe=isEnemySpeaker(who);
   scene.style.backgroundImage="url(assets/map"+(G.stage+1)+".webp)"+(G.stage>=3?",url(assets/map3.webp)":"");
   rebuildHallChars(foe);
   document.querySelectorAll(".hallChar").forEach(function(el){
@@ -8566,7 +9614,7 @@ function runV4Tests(){
  });
  t("第三章敵軍距部署區 ≥5 格",minD>=5,"最近 "+minD+" 格");
  /* 威脅與危險同一計算 */
- var lb=G.units.filter(function(u){return u.id==="liubei"})[0];
+ var lb=leaderUnit();
  var map=threatAttackersMap();
  var consistent=true,checked=0;
  Object.keys(map).forEach(function(k){
@@ -8655,7 +9703,7 @@ G._bossSortieLogged={};
 
 /* ---- 起始 Lv1：等級表 / 轉職門檻 / 推薦等級 ---- */
 PROMO_LV=5;PROMO_LV2=9;
-REC_LV[0]=1;REC_LV[1]=4;REC_LV[2]=8;REC_LV[3]=11;
+REC_LV=[1,4,8,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,44];
 (function initLevels41(){
  var playerLv=[{liubei:1,guanyu:1,zhangfei:1,jianyong:1},
   {liubei:4,guanyu:4,zhangfei:4,jianyong:3,zhaoyun:4,gongsun:3},
@@ -8675,29 +9723,20 @@ REC_LV[0]=1;REC_LV[1]=4;REC_LV[2]=8;REC_LV[3]=11;
  var hint=$("railHint");
  if(hint)hint.textContent="點選我軍武將下令；藍格移動、紅格攻擊。河流、城牆、柵欄不可通行，須走橋樑與城門。Lv"+PROMO_LV+" 可轉職。";
  var badge=$("verBadge");if(badge)badge.textContent="V4.1";
- document.querySelectorAll("#campaignMap .node").forEach(function(n){
-  var i=+n.dataset.stage,st=STAGES[i];
-  n.innerHTML="<b>"+st.loc+"</b><small>推薦 Lv"+REC_LV[i]+" · "+st.obj+"</small>";
- });
- var pick=$("stagePick");
- if(pick)Array.prototype.forEach.call(pick.children,function(b,i){
-  var st=STAGES[i];if(!st)return;
-  b.innerHTML="<b>"+st.name+"</b><span>推薦等級 Lv"+REC_LV[i]+" · 勝利："+st.obj+
-   "<br>"+EXTRA_OBJ[i].text+"<br>起始 Lv1，等級與兵力跨章連貫成長，可自由選章。</span>";
- });
+ if(typeof window._refreshTitle4==="function")window._refreshTitle4();
 })();
-/* 後備武將等級：第三章 Lv7（與主將 Lv8 相近） */
+/* 後備武將等級：隨章節推薦等級成長（第三章 REC_LV[2]=8 → 孫乾 Lv7） */
 poolTemplates=function(idx){
  var st=STAGES[idx];
  var recruits=RECRUITS.filter(function(t){return idx>=(t.from||0)}).map(function(t){
   var c=JSON.parse(JSON.stringify(t));
-  c.lv+=idx*3; /* 數值成長只由 makeUnit 依等級計算一次 */
+  c.lv=Math.max(1,(REC_LV[idx]||1)-1); /* 數值成長只由 makeUnit 依等級計算一次 */
   return c;
  });
  return st.player.concat(recruits);
 };
-/* 成長公式與升級一致：每級兵力+9 武+2 統+2 智+1 敏+1 策略+2。
-   跳章進入以模板等級補足；循序遊玩由存檔養成承接，兩者數值接近。 */
+/* 成長公式與升級一致：我軍每級兵力+9 武+2 統+2 智+1 敏+1 策略+2；
+   第五章起敵軍（Lv>13）亦平滑成長，維持中後期戰術張力且不影響前四章。 */
 var _makeUnit41=makeUnit;
 makeUnit=function(t,side){
  var u=_makeUnit41(t,side);
@@ -8706,6 +9745,14 @@ makeUnit=function(t,side){
   u.maxhp+=d*9;u.hp=u.maxhp;
   u.atk+=d*2;u.def+=d*2;u.intl+=d;u.agi+=d;
   u.maxmp+=d*2;u.mp=u.maxmp;
+ }else if(side==="enemy"&&t.lv>13){
+  var ed=t.lv-13;
+  var m=G.diff==="easy"?.82:G.diff==="hard"?1.16:1;
+  var am=G.diff==="easy"?.9:G.diff==="hard"?1.1:1;
+  u.maxhp+=Math.round(ed*4*m);u.hp=u.maxhp;
+  u.atk+=Math.round(ed*1.5*am);u.def+=Math.round(ed*1.4);
+  u.intl+=Math.round(ed*.8);u.agi+=Math.round(ed*.75);
+  u.maxmp+=Math.round(ed*.6);u.mp=u.maxmp;
  }
  return u;
 };
@@ -8802,13 +9849,24 @@ drawMini=function(){
  var cv=$("mini"),cam=$("camera"),wrap=$("stageWrap");
  if(!cv||!cam||!wrap||!cam.clientWidth)return;
  var ctx=cv.getContext("2d");
- var st=STAGES[G.stage];
- if(st&&st.objType==="defend"&&st.defendTile){
-  var mw=cv.width/W,mh=cv.height/H,dt=st.defendTile;
-  ctx.fillStyle="rgba(255,217,77,.45)";
-  ctx.fillRect(dt.x*mw,dt.y*mh,mw,mh);
-  ctx.strokeStyle="#ffd94d";ctx.lineWidth=2;
-  ctx.strokeRect(dt.x*mw+0.5,dt.y*mh+0.5,mw-1,mh-1);
+ var st=STAGES[G.stage],mw=cv.width/W,mh=cv.height/H;
+ function markMini(tx,ty,fill,stroke){
+  ctx.fillStyle=fill;ctx.fillRect(tx*mw,ty*mh,mw,mh);
+  ctx.strokeStyle=stroke;ctx.lineWidth=2;
+  ctx.strokeRect(tx*mw+0.5,ty*mh+0.5,mw-1,mh-1);
+ }
+ if(st&&st.defendTile)markMini(st.defendTile.x,st.defendTile.y,"rgba(255,217,77,.45)","#ffd94d");
+ if(st&&st.captureTile)markMini(st.captureTile.x,st.captureTile.y,"rgba(86,194,214,.48)","#56e0ff");
+ if(st&&st.escapeTile)markMini(st.escapeTile.x,st.escapeTile.y,"rgba(88,212,154,.48)","#58f0a8");
+ if(st&&st.controlTiles){
+  st.controlTiles.forEach(function(ct){
+   var own=G.capturedTiles&&G.capturedTiles[key(ct.x,ct.y)];
+   markMini(ct.x,ct.y,own?"rgba(255,217,77,.55)":"rgba(232,96,74,.48)",own?"#ffd94d":"#ff7c66");
+  });
+ }
+ if(st&&st.vipId){
+  var vip=G.units.filter(function(u){return u.id===st.vipId&&u.hp>0})[0];
+  if(vip)markMini(vip.x,vip.y,"rgba(240,184,77,.35)","#ffd25e");
  }
  var cr=cam.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
  var vx=clamp((wr.left-cr.left)/cr.width,0,1);
@@ -9049,6 +10107,8 @@ dealHit=async function(a,d,sk){
  var actual=preHp-postHp;
  var overflow=Math.max(0,r.dmg-actual);
  if(sk&&sk.kind==="fire"&&d.boss&&a.side==="player")G._fireHitBoss=true;
+ if(sk&&sk.kind==="fire"&&(d.id==="wutugu"||d.id==="nm1"||d.id==="nm2")&&a.side==="player")G._fireHitRattan=true;
+ if(a.side==="player"&&a.cls==="siege"&&r.hit&&actual>0)G._siegeHit=true;
  await battleScene(a,d,sk,{hit:r.hit,crit:r.crit,dmg:actual,
   overflow:overflow,preHp:preHp,postHp:postHp});
  if(!r.hit){
@@ -9337,6 +10397,12 @@ enemyPhase=async function(){
  var cap=G.diff==="easy"?2:G.diff==="hard"?99:3;
  function focusLeft(t){return (G.enemyFocus[t.id]||0)<cap}
  function markFocus(t){G.enemyFocus[t.id]=(G.enemyFocus[t.id]||0)+1}
+ var stCur=STAGES[G.stage];
+ var lid=leaderIdOf(G.stage),vipId=stCur&&stCur.vipId;
+ var defTile=stCur&&stCur.defendTile?stCur.defendTile:null;
+ var capTile=stCur&&stCur.objType==="capture"?stCur.captureTile:null;
+ var escTile=stCur&&stCur.objType==="escape"?stCur.escapeTile:null;
+ var ctrlTiles=stCur&&stCur.objType==="control"?stCur.controlTiles:null;
  var foes=G.units.filter(function(u){return u.side==="enemy"&&u.hp>0});
  for(var i=0;i<foes.length;i++){
   var u=foes[i];
@@ -9359,8 +10425,8 @@ enemyPhase=async function(){
   var playersAlive=G.units.filter(function(t){return t.side==="player"&&t.hp>0});
   var nearestP=playersAlive.length?Math.min.apply(null,
    playersAlive.map(function(t){return dist(u,t)})):99;
-  /* 主將守勢：程遠志第4回合起、呂布第3回合起、夏侯惇第2回合起、張郃第3回合起主動出擊 */
-  var sortieTurn=G.stage===0?4:G.stage===1?3:G.stage===3?3:2;
+  var sortieTurn=stCur&&stCur.sortieTurn!==undefined?stCur.sortieTurn:
+   (G.stage===0?4:G.stage===1?3:G.stage===3?3:2);
   var holdPost=(u.aiMode==="defensive"&&nearestP>5&&u.hp>u.maxhp*.4)||
    (u.aiMode==="boss"&&G.turn<sortieTurn&&nearestP>4&&u.hp>u.maxhp*.5);
   if(u.boss&&G.turn>=sortieTurn&&!G._bossSortieLogged[u.id]){
@@ -9371,8 +10437,8 @@ enemyPhase=async function(){
   if(holdPost&&!act&&!inRange.length){await sleep(160);G.actingUnit=null;continue}
   if(!act&&!inRange.length){
    var range=moveRange(u),field=distField(),best=null,bestScore=1e9;
-   var stCur=STAGES[G.stage];
-   var defTile=stCur&&stCur.objType==="defend"?stCur.defendTile:null;
+   var ownedCtrl=ctrlTiles?ctrlTiles.filter(function(ct){
+    return G.capturedTiles&&G.capturedTiles[key(ct.x,ct.y)]}):[];
    Object.keys(range.cost).forEach(function(k){
     var p=k.split(","),tx=+p[0],ty=+p[1];
     playersAlive.forEach(function(pl){
@@ -9384,12 +10450,28 @@ enemyPhase=async function(){
        d>=sk.rmin&&d<=sk.rmax&&focusLeft(pl))skillHit=1;});
      var terrDef=TERRAIN[tileAt(tx,ty)].def;
      var fd=field[ty][tx]>=1e9?60:field[ty][tx];
+     var priBonus=(pl.id===lid?-6:0)+(vipId&&pl.id===vipId?-9:0);
      var score=(canHit&&!skillHit?100:0)+fd*4+d*.6-terrDef*.12+
-      (pl.id==="liubei"?-6:0)+pl.hp*.01;
+      priBonus+pl.hp*.01;
      if(defTile&&(u.aiMode==="aggressive"||u.aiMode==="boss")){
       var dc=Math.abs(tx-defTile.x)+Math.abs(ty-defTile.y);
       if(dc===0)score-=180;
       else score+=dc*.9;
+     }
+     if(capTile&&(u.aiMode==="defensive"||u.cls==="shield")){
+      var dcap=Math.abs(tx-capTile.x)+Math.abs(ty-capTile.y);
+      if(dcap<=2)score-=14;
+     }
+     if(escTile&&(u.aiMode==="aggressive"||u.aiMode==="boss")){
+      var desc=Math.abs(tx-escTile.x)+Math.abs(ty-escTile.y);
+      score+=desc*.45;
+     }
+     if(ownedCtrl.length&&(u.aiMode==="aggressive"||u.aiMode==="boss")){
+      ownedCtrl.forEach(function(ct){
+       var dct=Math.abs(tx-ct.x)+Math.abs(ty-ct.y);
+       if(dct===0)score-=140;
+       else if(dct<=3)score-=18-dct*4;
+      });
      }
      if(u.aiMode==="sniper"&&d===1)score+=34;
      if(u.aiMode==="support"&&d<3)score+=(3-d)*16;
@@ -9406,8 +10488,10 @@ enemyPhase=async function(){
      if(score<bestScore){bestScore=score;best={x:tx,y:ty}}
     });
    });
-   if(best&&(best.x!==u.x||best.y!==u.y))
+   if(best&&(best.x!==u.x||best.y!==u.y)){
     await animateMove(u,pathTo(range,u,best.x,best.y));
+    updateControlTiles();
+   }
    if(!G.skipEnemy)focusCamera(u);
    act=aiChooseSkill(u);
    if(act&&act.target&&act.target.side==="player"&&!focusLeft(act.target))
@@ -9428,7 +10512,9 @@ enemyPhase=async function(){
    await doSkill(u,act.target,SKILLS[act.sid]);
   }else if(inRange.length){
    inRange.sort(function(a,b){
-    return (a.hp-(a.id==="liubei"?40:0))-(b.hp-(b.id==="liubei"?40:0))});
+    var ap=(a.id===lid?40:0)+(vipId&&a.id===vipId?30:0);
+    var bp=(b.id===lid?40:0)+(vipId&&b.id===vipId?30:0);
+    return (a.hp-ap)-(b.hp-bp)});
    markFocus(inRange[0]);
    await doAttack(u,inRange[0],null);
   }
@@ -9443,8 +10529,7 @@ enemyPhase=async function(){
 var _renderSide41=renderSide;
 renderSide=function(){
  _renderSide41();
- var focus=G.sel||
-  G.units.filter(function(u){return u.id==="liubei"})[0];
+ var focus=G.sel||leaderUnit();
  if(!focus)return;
  var chips=document.querySelectorAll("#statsPanel .statChip");
  if(chips.length>=2){
@@ -9458,16 +10543,19 @@ renderSide=function(){
 function runV41Tests(){
  var out=[];
  function t(name,pass,detail){out.push({name:name,pass:!!pass,detail:detail||""})}
- t("起始等級 Lv1／推薦 Lv1·4·8·11",
+ t("共 20 關完整戰役（STAGES / DEPLOY_ZONE / REC_LV / EXTRA_OBJ）",
+  STAGES.length===20&&DEPLOY_ZONE.length===20&&REC_LV.length===20&&EXTRA_OBJ.length===20,
+  "共 "+STAGES.length+" 關");
+ t("起始等級 Lv1／前四章推薦 Lv1·4·8·11",
   STAGES[0].player.every(function(x){return x.lv===1})&&
-  REC_LV.join(",")==="1,4,8,11","推薦 "+REC_LV.join("/"));
+  REC_LV.slice(0,4).join(",")==="1,4,8,11","推薦 "+REC_LV.slice(0,5).join("/")+"…/"+REC_LV[19]);
  t("第二章 Lv4、第三章 Lv8、第四章 Lv11 模板",
   STAGES[1].player[0].lv===4&&STAGES[2].player[0].lv===8&&STAGES[3].player[0].lv===11,
   "劉備 Lv"+STAGES[1].player[0].lv+" → Lv"+STAGES[2].player[0].lv+" → Lv"+STAGES[3].player[0].lv);
- t("敵軍等級隨章節（程遠志3／呂布7／夏侯惇10／張郃13）",
+ t("敵軍等級隨章節（程遠志3／呂布7／夏侯惇10／張郃13／司馬昭46）",
   STAGES[0].enemy[0].lv===3&&STAGES[1].enemy[0].lv===7&&
-  STAGES[2].enemy[0].lv===10&&STAGES[3].enemy[0].lv===13,
-  STAGES.map(function(s){return s.enemy[0].name+" Lv"+s.enemy[0].lv}).join("、"));
+  STAGES[2].enemy[0].lv===10&&STAGES[3].enemy[0].lv===13&&STAGES[19].enemy[0].lv===46,
+  STAGES[0].enemy[0].name+" Lv"+STAGES[0].enemy[0].lv+" → "+STAGES[19].enemy[0].name+" Lv"+STAGES[19].enemy[0].lv);
  t("轉職門檻 Lv5／Lv9",PROMO_LV===5&&PROMO_LV2===9,
   "Lv"+PROMO_LV+" 二階、Lv"+PROMO_LV2+" 三階");
  var town3=previewStats(STAGES[2].player[0]);
@@ -9565,6 +10653,18 @@ function runV41Tests(){
  t("城鎮兵力＝戰場兵力（第四章劉備）",
   town4.maxhp===battle4.maxhp&&town4.atk===battle4.atk,
   "城鎮 "+town4.maxhp+"／戰場 "+battle4.maxhp);
+ /* 5-20 關六種任務類型與三代主將檢查 */
+ var objSet={};STAGES.forEach(function(s){objSet[s.objType||"boss"]=1});
+ var hasAllObj=["boss","defend","capture","escape","rescue","control"].every(function(k){return !!objSet[k]});
+ t("六種任務類型齊全（斬首／防守／攻城／突圍／救援／多據點）",hasAllObj,
+  Object.keys(objSet).join("、"));
+ t("三代主將切換正確（劉備→諸葛亮→姜維）",
+  leaderIdOf(0)==="liubei"&&leaderIdOf(11)==="zhugeliang"&&leaderIdOf(15)==="jiangwei"&&leaderIdOf(19)==="jiangwei",
+  "Ch1:"+leaderIdOf(0)+" Ch12:"+leaderIdOf(11)+" Ch16:"+leaderIdOf(15)+" Ch20:"+leaderIdOf(19));
+ var town20=previewStats(STAGES[19].player[0]),battle20=makeUnit(STAGES[19].player[0],"player");
+ t("城鎮兵力＝戰場兵力（第二十章姜維，無重複成長）",
+  town20.maxhp===battle20.maxhp&&town20.atk===battle20.atk&&town20.lv===44,
+  "Lv"+town20.lv+" 城鎮 "+town20.maxhp+"／戰場 "+battle20.maxhp);
  window.__V41_TEST__=out;
  return out;
 }
