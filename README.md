@@ -13,3 +13,5 @@
 - 未完整通關驗證
 
 歡迎開 issue / PR 一起做。
+
+協作分工見 [COLLABORATION.md](COLLABORATION.md)。
